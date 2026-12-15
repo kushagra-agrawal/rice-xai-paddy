@@ -1,0 +1,33 @@
+{
+  "n_images": 200,
+  "seed": 42,
+  "layer": "layer4",
+  "accuracy_on_sample": 0.955,
+  "r_true_vs_other_median": 0.3724315915578911,
+  "r_true_vs_other_image_median": 0.8412345965594819,
+  "r_true_vs_centre_prior_median": 0.7881832603933827,
+  "randomisation_spearman_median_by_step": {
+    "fc": 0.33482365620202,
+    "layer4": 0.12559648804801554,
+    "layer3": 0.046334966255838377,
+    "layer2": 0.1168551817120873,
+    "layer1": 0.21153315993128977,
+    "conv1": 0.4800250729610098
+  },
+  "randomisation_ssim_median_by_step": {
+    "fc": 0.38572108943827477,
+    "layer4": 0.2693547494104995,
+    "layer3": 0.30015680396185906,
+    "layer2": 0.274974932365732,
+    "layer1": 0.3217369847687417,
+    "conv1": 0.3084952291433032
+  },
+  "follow_ratio_median_by_shift": {
+    "32": 0.3647697426093275,
+    "64": 0.33053996592313317
+  },
+  "r_image_aligned_median": 0.852519505497868,
+  "r_window_aligned_median": 0.8351070660274229,
+  "same_prediction_after_shift": 0.886875,
+  "minutes": 1.620311403274536
+}
