@@ -1,0 +1,17 @@
+{
+  "tag": "AlexNet_s43",
+  "model": "AlexNet",
+  "seed": 43,
+  "n_train": 7749,
+  "best_epoch": 5,
+  "epochs_run": 9,
+  "train_minutes": 3.283886706829071,
+  "fingerprint": "870ea7c7664bd519c0f9120fe013cd53",
+  "n": 1550,
+  "correct": 1399,
+  "accuracy": 0.9025806451612903,
+  "macro_precision": 0.8976911000824603,
+  "macro_recall": 0.8990827165434159,
+  "macro_specificity": 0.9889864530802577,
+  "macro_f1": 0.8978223536604059
+}

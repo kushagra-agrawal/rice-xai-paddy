@@ -1,0 +1,17 @@
+{
+  "tag": "DCNN_s46",
+  "model": "DCNN",
+  "seed": 46,
+  "n_train": 7749,
+  "best_epoch": 12,
+  "epochs_run": 12,
+  "train_minutes": 4.854381895065307,
+  "fingerprint": "870ea7c7664bd519c0f9120fe013cd53",
+  "n": 1550,
+  "correct": 1145,
+  "accuracy": 0.7387096774193549,
+  "macro_precision": 0.7435663181119735,
+  "macro_recall": 0.6495860623039202,
+  "macro_specificity": 0.9698058510289689,
+  "macro_f1": 0.6597082657862307
+}

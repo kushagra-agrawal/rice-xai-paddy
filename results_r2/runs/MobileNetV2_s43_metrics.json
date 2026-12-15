@@ -1,0 +1,17 @@
+{
+  "tag": "MobileNetV2_s43",
+  "model": "MobileNetV2",
+  "seed": 43,
+  "n_train": 7749,
+  "best_epoch": 11,
+  "epochs_run": 12,
+  "train_minutes": 4.858017619450887,
+  "fingerprint": "870ea7c7664bd519c0f9120fe013cd53",
+  "n": 1550,
+  "correct": 1467,
+  "accuracy": 0.9464516129032258,
+  "macro_precision": 0.9428348346543473,
+  "macro_recall": 0.9385414319454503,
+  "macro_specificity": 0.9939029773420165,
+  "macro_f1": 0.9404802225477731
+}

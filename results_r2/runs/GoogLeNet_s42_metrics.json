@@ -1,0 +1,17 @@
+{
+  "tag": "GoogLeNet_s42",
+  "model": "GoogLeNet",
+  "seed": 42,
+  "n_train": 7749,
+  "best_epoch": 12,
+  "epochs_run": 12,
+  "train_minutes": 5.15924559434255,
+  "fingerprint": "870ea7c7664bd519c0f9120fe013cd53",
+  "n": 1550,
+  "correct": 1458,
+  "accuracy": 0.9406451612903226,
+  "macro_precision": 0.9382186748927394,
+  "macro_recall": 0.9364255151876147,
+  "macro_specificity": 0.9932609608203393,
+  "macro_f1": 0.9370507031782331
+}
