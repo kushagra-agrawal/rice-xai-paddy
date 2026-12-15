@@ -1,0 +1,17 @@
+{
+  "tag": "ResNet50_random5_s46",
+  "model": "ResNet50",
+  "seed": 46,
+  "n_train": 7744,
+  "best_epoch": 10,
+  "epochs_run": 12,
+  "train_minutes": 6.8693361242612205,
+  "fingerprint": "68b33e66eecfe53ba8e50c49455c3550",
+  "n": 1550,
+  "correct": 1484,
+  "accuracy": 0.9574193548387097,
+  "macro_precision": 0.9550640798381821,
+  "macro_recall": 0.9506591469310391,
+  "macro_specificity": 0.9951753967136583,
+  "macro_f1": 0.9525388965673816
+}

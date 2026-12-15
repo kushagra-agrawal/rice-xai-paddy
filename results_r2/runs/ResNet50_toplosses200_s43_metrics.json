@@ -1,0 +1,17 @@
+{
+  "tag": "ResNet50_toplosses200_s43",
+  "model": "ResNet50",
+  "seed": 43,
+  "n_train": 7549,
+  "best_epoch": 8,
+  "epochs_run": 12,
+  "train_minutes": 6.691644561290741,
+  "fingerprint": "180e3d488f1bf5d3d736dd83c6e657ca",
+  "n": 1550,
+  "correct": 1468,
+  "accuracy": 0.9470967741935484,
+  "macro_precision": 0.9474544450021629,
+  "macro_recall": 0.9376767555166067,
+  "macro_specificity": 0.9939310675064992,
+  "macro_f1": 0.9420612891384476
+}
