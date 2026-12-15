@@ -1,0 +1,1681 @@
+6.9s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+6.9s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+6.9s 3 0.00s - to python to disable frozen modules.
+6.9s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.5s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s 7 0.00s - to python to disable frozen modules.
+7.5s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+26.4s 9 {
+26.4s 10 "python": "3.13.16",
+26.4s 11 "torch": "2.11.0+cu130",
+26.4s 12 "torchvision": "0.26.0+cu130",
+26.4s 13 "timm": "1.0.30",
+26.4s 14 "numpy": "2.1.3",
+26.4s 15 "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+26.4s 16 "device": "cuda",
+26.4s 17 "gpu": "Tesla T4",
+26.4s 18 "quick_test": false,
+26.4s 19 "part": "all"
+26.4s 20 }
+44.6s 21 merged 0 files from earlier R2 outputs: none found
+50.1s 22 train root: /kaggle/input/competitions/paddy-disease-classification/train_images
+50.1s 23 classes found: ['bacterial_leaf_blight', 'bacterial_leaf_streak', 'bacterial_panicle_blight', 'blast', 'brown_spot', 'dead_heart', 'downy_mildew', 'hispa', 'normal', 'tungro']
+50.1s 24 source files: 10407
+50.1s 25 folder/csv label mismatches: 0
+56.9s 26 exact duplicate groups: 72, files removed: 74 (of which in label-conflict groups: 0)
+56.9s 27 source_files  unique_kept  removed_duplicates
+56.9s 28 class
+56.9s 29 bacterial_leaf_blight              479          471                   8
+56.9s 30 bacterial_leaf_streak              380          380                   0
+56.9s 31 bacterial_panicle_blight           337          336                   1
+56.9s 32 blast                             1738         1728                  10
+56.9s 33 brown_spot                         965          953                  12
+56.9s 34 dead_heart                        1442         1429                  13
+56.9s 35 downy_mildew                       620          618                   2
+56.9s 36 hispa                             1594         1589                   5
+56.9s 37 normal                            1764         1749                  15
+56.9s 38 tungro                            1088         1080                   8
+56.9s 39 TOTAL                            10407        10333                  74
+76.7s 40 near-duplicate pairs (dHash distance <= 4): 2451
+76.7s 41 groups with >1 image: 887, images in them: 2599, largest group: 21
+76.7s 42 group size distribution: {2: 558, 3: 152, 4: 90, 5: 27, 6: 17, 7: 7, 8: 9, 9: 9, 10: 3, 11: 5, 12: 3, 13: 1, 14: 2, 15: 3, 21: 1}
+76.7s 43 near-duplicate pairs whose two images carry DIFFERENT labels: 107
+78.0s 44 partitions are disjoint (by id, by MD5, and by near-duplicate group)
+78.0s 45 partition                 train   val  test  total
+78.0s 46 class
+78.0s 47 bacterial_leaf_blight       353    47    71    471
+78.0s 48 bacterial_leaf_streak       285    38    57    380
+78.0s 49 bacterial_panicle_blight    251    34    51    336
+78.0s 50 blast                      1302   174   252   1728
+78.0s 51 brown_spot                  716    95   142    953
+78.0s 52 dead_heart                 1072   143   214   1429
+78.0s 53 downy_mildew                458    61    99    618
+78.0s 54 hispa                      1193   157   239   1589
+78.0s 55 normal                     1310   177   262   1749
+78.0s 56 tungro                      809   108   163   1080
+78.0s 57 TOTAL                      7749  1034  1550  10333
+78.0s 58 achieved fractions: {'train': 0.7499, 'val': 0.1001, 'test': 0.15}
+78.5s 59 saved /kaggle/working/results_r2/figures/fig2_class_counts.png
+82.5s 60 saved /kaggle/working/results_r2/figures/figS1_near_duplicate_examples.png
+104.5s 61 image cache: (10333, 224, 224, 3) 1.56 GB in 22s
+104.5s 62 conflicting-label pairs: 107; distinct images: 86; in training: 41 of 7749 (0.53%)
+104.6s 63 [train] ResNet50_baseline_s42
+105.1s 64 Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+105.2s 65 0%|          | 0.00/97.8M [00:00<?, ?B/s]
+105.3s 66 0%|          | 0.00/97.8M [00:00<?, ?B/s] 10%|▉         | 9.38M/97.8M [00:00<00:00, 98.3MB/s]
+105.4s 67 10%|▉         | 9.38M/97.8M [00:00<00:00, 98.3MB/s] 31%|███       | 30.5M/97.8M [00:00<00:00, 170MB/s]
+105.5s 68 31%|███       | 30.5M/97.8M [00:00<00:00, 170MB/s]  53%|█████▎    | 51.8M/97.8M [00:00<00:00, 194MB/s]
+105.6s 69 53%|█████▎    | 51.8M/97.8M [00:00<00:00, 194MB/s] 75%|███████▌  | 73.5M/97.8M [00:00<00:00, 207MB/s]
+105.7s 70 75%|███████▌  | 73.5M/97.8M [00:00<00:00, 207MB/s] 96%|█████████▌| 93.9M/97.8M [00:00<00:00, 210MB/s]
+105.7s 71 96%|█████████▌| 93.9M/97.8M [00:00<00:00, 210MB/s]100%|██████████| 97.8M/97.8M [00:00<00:00, 198MB/s]
+105.8s 72 100%|██████████| 97.8M/97.8M [00:00<00:00, 198MB/s]
+105.8s 73 
+105.8s 74 
+144.8s 75 [ResNet50 s42] ep 01 train 1.3314 val 0.6928 acc 0.7766 (39s)
+177.0s 76 [ResNet50 s42] ep 02 train 0.4947 val 0.4359 acc 0.8694 (32s)
+209.5s 77 [ResNet50 s42] ep 03 train 0.2830 val 0.3128 acc 0.9130 (32s)
+242.4s 78 [ResNet50 s42] ep 04 train 0.1634 val 0.2826 acc 0.9333 (33s)
+275.5s 79 [ResNet50 s42] ep 05 train 0.1275 val 0.2467 acc 0.9352 (33s)
+308.8s 80 [ResNet50 s42] ep 06 train 0.0916 val 0.2640 acc 0.9439 (33s)
+342.4s 81 [ResNet50 s42] ep 07 train 0.0663 val 0.2284 acc 0.9458 (34s)
+376.1s 82 [ResNet50 s42] ep 08 train 0.0518 val 0.2199 acc 0.9526 (34s)
+409.9s 83 [ResNet50 s42] ep 09 train 0.0411 val 0.2163 acc 0.9545 (34s)
+443.7s 84 [ResNet50 s42] ep 10 train 0.0377 val 0.2233 acc 0.9594 (34s)
+477.7s 85 [ResNet50 s42] ep 11 train 0.0301 val 0.2096 acc 0.9565 (34s)
+511.7s 86 [ResNet50 s42] ep 12 train 0.0286 val 0.2204 acc 0.9565 (34s)
+514.9s 87 -> ResNet50_baseline_s42: 1475/1550 = 0.9516, macro F1 0.9475  (6.8 min; 0.14 h since start)
+526.6s 88 [train] ResNet50_toplosses5_s42
+560.9s 89 [ResNet50 s42] ep 01 train 1.3125 val 0.7045 acc 0.7950 (34s)
+594.9s 90 [ResNet50 s42] ep 02 train 0.4875 val 0.4059 acc 0.8762 (34s)
+629.0s 91 [ResNet50 s42] ep 03 train 0.2534 val 0.2866 acc 0.9217 (34s)
+663.1s 92 [ResNet50 s42] ep 04 train 0.1613 val 0.2601 acc 0.9246 (34s)
+697.2s 93 [ResNet50 s42] ep 05 train 0.1180 val 0.2163 acc 0.9381 (34s)
+731.1s 94 [ResNet50 s42] ep 06 train 0.0802 val 0.2178 acc 0.9449 (34s)
+765.1s 95 [ResNet50 s42] ep 07 train 0.0598 val 0.2253 acc 0.9449 (34s)
+799.1s 96 [ResNet50 s42] ep 08 train 0.0450 val 0.2131 acc 0.9545 (34s)
+833.0s 97 [ResNet50 s42] ep 09 train 0.0372 val 0.2112 acc 0.9526 (34s)
+867.0s 98 [ResNet50 s42] ep 10 train 0.0313 val 0.1873 acc 0.9642 (34s)
+900.9s 99 [ResNet50 s42] ep 11 train 0.0291 val 0.1895 acc 0.9652 (34s)
+935.0s 100 [ResNet50 s42] ep 12 train 0.0280 val 0.1842 acc 0.9642 (34s)
+937.7s 101 -> ResNet50_toplosses5_s42: 1493/1550 = 0.9632, macro F1 0.9605  (6.9 min; 0.25 h since start)
+937.7s 102 [train] ResNet50_toplosses50_s42
+972.8s 103 [ResNet50 s42] ep 01 train 1.3610 val 0.6638 acc 0.7930 (35s)
+1006.5s 104 [ResNet50 s42] ep 02 train 0.4698 val 0.4132 acc 0.8675 (34s)
+1040.4s 105 [ResNet50 s42] ep 03 train 0.2601 val 0.3179 acc 0.9168 (34s)
+1074.2s 106 [ResNet50 s42] ep 04 train 0.1430 val 0.2998 acc 0.9149 (34s)
+1108.1s 107 [ResNet50 s42] ep 05 train 0.1101 val 0.2396 acc 0.9478 (34s)
+1141.8s 108 [ResNet50 s42] ep 06 train 0.0687 val 0.2471 acc 0.9371 (34s)
+1175.6s 109 [ResNet50 s42] ep 07 train 0.0578 val 0.2505 acc 0.9439 (34s)
+1209.5s 110 [ResNet50 s42] ep 08 train 0.0409 val 0.2304 acc 0.9507 (34s)
+1243.3s 111 [ResNet50 s42] ep 09 train 0.0363 val 0.2096 acc 0.9555 (34s)
+1277.2s 112 [ResNet50 s42] ep 10 train 0.0232 val 0.2192 acc 0.9536 (34s)
+1310.9s 113 [ResNet50 s42] ep 11 train 0.0225 val 0.2124 acc 0.9526 (34s)
+1344.8s 114 [ResNet50 s42] ep 12 train 0.0170 val 0.2167 acc 0.9516 (34s)
+1347.4s 115 -> ResNet50_toplosses50_s42: 1469/1550 = 0.9477, macro F1 0.9433  (6.8 min; 0.37 h since start)
+1347.4s 116 [train] ResNet50_toplosses100_s42
+1382.0s 117 [ResNet50 s42] ep 01 train 1.3386 val 0.7403 acc 0.7437 (34s)
+1415.8s 118 [ResNet50 s42] ep 02 train 0.4850 val 0.4133 acc 0.8694 (34s)
+1449.6s 119 [ResNet50 s42] ep 03 train 0.2252 val 0.3587 acc 0.9043 (34s)
+1483.2s 120 [ResNet50 s42] ep 04 train 0.1567 val 0.3002 acc 0.9217 (34s)
+1516.9s 121 [ResNet50 s42] ep 05 train 0.1008 val 0.2536 acc 0.9313 (34s)
+1550.5s 122 [ResNet50 s42] ep 06 train 0.0676 val 0.2558 acc 0.9400 (34s)
+1584.2s 123 [ResNet50 s42] ep 07 train 0.0537 val 0.2430 acc 0.9449 (34s)
+1617.8s 124 [ResNet50 s42] ep 08 train 0.0372 val 0.2735 acc 0.9410 (34s)
+1651.4s 125 [ResNet50 s42] ep 09 train 0.0323 val 0.2430 acc 0.9478 (34s)
+1685.0s 126 [ResNet50 s42] ep 10 train 0.0223 val 0.2325 acc 0.9410 (34s)
+1718.7s 127 [ResNet50 s42] ep 11 train 0.0218 val 0.2241 acc 0.9497 (34s)
+1752.2s 128 [ResNet50 s42] ep 12 train 0.0185 val 0.2268 acc 0.9507 (33s)
+1754.9s 129 -> ResNet50_toplosses100_s42: 1469/1550 = 0.9477, macro F1 0.9445  (6.8 min; 0.48 h since start)
+1754.9s 130 [train] ResNet50_toplosses200_s42
+1789.6s 131 [ResNet50 s42] ep 01 train 1.2945 val 0.6749 acc 0.7979 (34s)
+1822.9s 132 [ResNet50 s42] ep 02 train 0.4511 val 0.4098 acc 0.8888 (33s)
+1856.0s 133 [ResNet50 s42] ep 03 train 0.2239 val 0.2997 acc 0.9265 (33s)
+1889.3s 134 [ResNet50 s42] ep 04 train 0.1338 val 0.2956 acc 0.9400 (33s)
+1922.5s 135 [ResNet50 s42] ep 05 train 0.0869 val 0.2863 acc 0.9304 (33s)
+1955.8s 136 [ResNet50 s42] ep 06 train 0.0687 val 0.2643 acc 0.9313 (33s)
+1989.0s 137 [ResNet50 s42] ep 07 train 0.0411 val 0.2372 acc 0.9429 (33s)
+2022.1s 138 [ResNet50 s42] ep 08 train 0.0359 val 0.2503 acc 0.9516 (33s)
+2055.3s 139 [ResNet50 s42] ep 09 train 0.0226 val 0.2371 acc 0.9468 (33s)
+2088.5s 140 [ResNet50 s42] ep 10 train 0.0167 val 0.2569 acc 0.9449 (33s)
+2121.7s 141 [ResNet50 s42] ep 11 train 0.0175 val 0.2557 acc 0.9429 (33s)
+2154.9s 142 [ResNet50 s42] ep 12 train 0.0174 val 0.2658 acc 0.9420 (33s)
+2157.5s 143 -> ResNet50_toplosses200_s42: 1471/1550 = 0.9490, macro F1 0.9473  (6.7 min; 0.59 h since start)
+2157.5s 144 [train] ResNet50_conflict41_s42
+2192.8s 145 [ResNet50 s42] ep 01 train 1.3120 val 0.6556 acc 0.7892 (35s)
+2226.7s 146 [ResNet50 s42] ep 02 train 0.4789 val 0.3841 acc 0.8849 (34s)
+2260.6s 147 [ResNet50 s42] ep 03 train 0.2583 val 0.2826 acc 0.9139 (34s)
+2294.5s 148 [ResNet50 s42] ep 04 train 0.1570 val 0.2601 acc 0.9333 (34s)
+2328.4s 149 [ResNet50 s42] ep 05 train 0.1189 val 0.2220 acc 0.9410 (34s)
+2362.3s 150 [ResNet50 s42] ep 06 train 0.0827 val 0.2040 acc 0.9594 (34s)
+2396.1s 151 [ResNet50 s42] ep 07 train 0.0559 val 0.2241 acc 0.9536 (34s)
+2429.9s 152 [ResNet50 s42] ep 08 train 0.0431 val 0.2145 acc 0.9594 (34s)
+2463.6s 153 [ResNet50 s42] ep 09 train 0.0322 val 0.2075 acc 0.9613 (34s)
+2497.6s 154 [ResNet50 s42] ep 10 train 0.0271 val 0.2138 acc 0.9603 (34s)
+2497.6s 155 early stop at epoch 10
+2500.3s 156 -> ResNet50_conflict41_s42: 1465/1550 = 0.9452, macro F1 0.9387  (5.7 min; 0.69 h since start)
+2500.3s 157 [train] ResNet50_random5_s42
+2534.6s 158 [ResNet50 s42] ep 01 train 1.3464 val 0.7357 acc 0.7882 (34s)
+2568.7s 159 [ResNet50 s42] ep 02 train 0.5164 val 0.4185 acc 0.8636 (34s)
+2602.7s 160 [ResNet50 s42] ep 03 train 0.2695 val 0.3076 acc 0.9139 (34s)
+2636.7s 161 [ResNet50 s42] ep 04 train 0.1715 val 0.2492 acc 0.9255 (34s)
+2670.8s 162 [ResNet50 s42] ep 05 train 0.1172 val 0.2073 acc 0.9497 (34s)
+2704.9s 163 [ResNet50 s42] ep 06 train 0.0872 val 0.2007 acc 0.9468 (34s)
+2738.9s 164 [ResNet50 s42] ep 07 train 0.0615 val 0.1858 acc 0.9565 (34s)
+2773.0s 165 [ResNet50 s42] ep 08 train 0.0496 val 0.1828 acc 0.9613 (34s)
+2807.1s 166 [ResNet50 s42] ep 09 train 0.0380 val 0.1742 acc 0.9594 (34s)
+2841.2s 167 [ResNet50 s42] ep 10 train 0.0343 val 0.1738 acc 0.9584 (34s)
+2875.1s 168 [ResNet50 s42] ep 11 train 0.0297 val 0.1716 acc 0.9594 (34s)
+2909.3s 169 [ResNet50 s42] ep 12 train 0.0255 val 0.1711 acc 0.9584 (34s)
+2911.9s 170 -> ResNet50_random5_s42: 1485/1550 = 0.9581, macro F1 0.9523  (6.9 min; 0.80 h since start)
+2911.9s 171 [train] ResNet50_random50_s42
+2946.0s 172 [ResNet50 s42] ep 01 train 1.3219 val 0.7583 acc 0.7466 (34s)
+2979.9s 173 [ResNet50 s42] ep 02 train 0.4904 val 0.3889 acc 0.8849 (34s)
+3013.8s 174 [ResNet50 s42] ep 03 train 0.2649 val 0.3138 acc 0.9130 (34s)
+3047.5s 175 [ResNet50 s42] ep 04 train 0.1722 val 0.2733 acc 0.9304 (34s)
+3081.2s 176 [ResNet50 s42] ep 05 train 0.1245 val 0.2734 acc 0.9284 (34s)
+3115.1s 177 [ResNet50 s42] ep 06 train 0.0893 val 0.2013 acc 0.9507 (34s)
+3149.0s 178 [ResNet50 s42] ep 07 train 0.0675 val 0.1815 acc 0.9545 (34s)
+3182.9s 179 [ResNet50 s42] ep 08 train 0.0510 val 0.1916 acc 0.9555 (34s)
+3216.7s 180 [ResNet50 s42] ep 09 train 0.0429 val 0.1884 acc 0.9516 (34s)
+3250.5s 181 [ResNet50 s42] ep 10 train 0.0347 val 0.1909 acc 0.9574 (34s)
+3284.3s 182 [ResNet50 s42] ep 11 train 0.0281 val 0.1862 acc 0.9584 (34s)
+3284.3s 183 early stop at epoch 11
+3287.0s 184 -> ResNet50_random50_s42: 1473/1550 = 0.9503, macro F1 0.9457  (6.3 min; 0.91 h since start)
+3287.0s 185 [train] ResNet50_random100_s42
+3320.9s 186 [ResNet50 s42] ep 01 train 1.3494 val 0.7125 acc 0.7582 (34s)
+3354.6s 187 [ResNet50 s42] ep 02 train 0.5047 val 0.4807 acc 0.8491 (34s)
+3388.3s 188 [ResNet50 s42] ep 03 train 0.2707 val 0.3479 acc 0.9188 (34s)
+3422.0s 189 [ResNet50 s42] ep 04 train 0.1732 val 0.2495 acc 0.9246 (34s)
+3455.6s 190 [ResNet50 s42] ep 05 train 0.1188 val 0.2261 acc 0.9410 (34s)
+3489.3s 191 [ResNet50 s42] ep 06 train 0.0915 val 0.1862 acc 0.9536 (34s)
+3522.8s 192 [ResNet50 s42] ep 07 train 0.0659 val 0.2049 acc 0.9478 (34s)
+3556.4s 193 [ResNet50 s42] ep 08 train 0.0516 val 0.2041 acc 0.9574 (34s)
+3590.0s 194 [ResNet50 s42] ep 09 train 0.0439 val 0.1954 acc 0.9574 (34s)
+3623.6s 195 [ResNet50 s42] ep 10 train 0.0382 val 0.1898 acc 0.9555 (34s)
+3623.6s 196 early stop at epoch 10
+3626.2s 197 -> ResNet50_random100_s42: 1464/1550 = 0.9445, macro F1 0.9351  (5.7 min; 1.00 h since start)
+3626.2s 198 [train] ResNet50_random200_s42
+3659.8s 199 [ResNet50 s42] ep 01 train 1.3300 val 0.7124 acc 0.7573 (33s)
+3693.0s 200 [ResNet50 s42] ep 02 train 0.4835 val 0.4122 acc 0.8810 (33s)
+3726.1s 201 [ResNet50 s42] ep 03 train 0.2573 val 0.3086 acc 0.9168 (33s)
+3759.3s 202 [ResNet50 s42] ep 04 train 0.1717 val 0.2883 acc 0.9178 (33s)
+3792.6s 203 [ResNet50 s42] ep 05 train 0.1198 val 0.2556 acc 0.9333 (33s)
+3825.8s 204 [ResNet50 s42] ep 06 train 0.0903 val 0.2272 acc 0.9410 (33s)
+3858.9s 205 [ResNet50 s42] ep 07 train 0.0639 val 0.2363 acc 0.9478 (33s)
+3892.1s 206 [ResNet50 s42] ep 08 train 0.0539 val 0.2266 acc 0.9565 (33s)
+3925.4s 207 [ResNet50 s42] ep 09 train 0.0438 val 0.2235 acc 0.9574 (33s)
+3958.6s 208 [ResNet50 s42] ep 10 train 0.0325 val 0.2173 acc 0.9594 (33s)
+3991.8s 209 [ResNet50 s42] ep 11 train 0.0270 val 0.2180 acc 0.9594 (33s)
+4025.0s 210 [ResNet50 s42] ep 12 train 0.0257 val 0.2196 acc 0.9594 (33s)
+4027.7s 211 -> ResNet50_random200_s42: 1487/1550 = 0.9594, macro F1 0.9560  (6.7 min; 1.11 h since start)
+4027.7s 212 [train] ResNet50_random41_s42
+4061.8s 213 [ResNet50 s42] ep 01 train 1.3515 val 0.7048 acc 0.7737 (34s)
+4095.6s 214 [ResNet50 s42] ep 02 train 0.5010 val 0.4274 acc 0.8723 (34s)
+4129.5s 215 [ResNet50 s42] ep 03 train 0.2641 val 0.3116 acc 0.9159 (34s)
+4163.4s 216 [ResNet50 s42] ep 04 train 0.1746 val 0.2384 acc 0.9439 (34s)
+4197.4s 217 [ResNet50 s42] ep 05 train 0.1147 val 0.2008 acc 0.9497 (34s)
+4231.3s 218 [ResNet50 s42] ep 06 train 0.0847 val 0.2225 acc 0.9487 (34s)
+4265.2s 219 [ResNet50 s42] ep 07 train 0.0636 val 0.1616 acc 0.9603 (34s)
+4299.0s 220 [ResNet50 s42] ep 08 train 0.0445 val 0.1758 acc 0.9613 (34s)
+4332.9s 221 [ResNet50 s42] ep 09 train 0.0388 val 0.1859 acc 0.9632 (34s)
+4366.7s 222 [ResNet50 s42] ep 10 train 0.0334 val 0.1700 acc 0.9652 (34s)
+4400.6s 223 [ResNet50 s42] ep 11 train 0.0287 val 0.1738 acc 0.9613 (34s)
+4400.6s 224 early stop at epoch 11
+4403.2s 225 -> ResNet50_random41_s42: 1470/1550 = 0.9484, macro F1 0.9436  (6.3 min; 1.22 h since start)
+4403.2s 226 [train] ResNet50_baseline_s43
+4437.6s 227 [ResNet50 s43] ep 01 train 1.2836 val 0.6466 acc 0.8027 (34s)
+4471.6s 228 [ResNet50 s43] ep 02 train 0.4923 val 0.4455 acc 0.8511 (34s)
+4505.7s 229 [ResNet50 s43] ep 03 train 0.2685 val 0.3511 acc 0.8965 (34s)
+4539.8s 230 [ResNet50 s43] ep 04 train 0.1867 val 0.2912 acc 0.9275 (34s)
+4573.9s 231 [ResNet50 s43] ep 05 train 0.1215 val 0.2285 acc 0.9458 (34s)
+4607.9s 232 [ResNet50 s43] ep 06 train 0.0909 val 0.2132 acc 0.9458 (34s)
+4642.1s 233 [ResNet50 s43] ep 07 train 0.0627 val 0.1977 acc 0.9623 (34s)
+4676.1s 234 [ResNet50 s43] ep 08 train 0.0463 val 0.1913 acc 0.9603 (34s)
+4710.2s 235 [ResNet50 s43] ep 09 train 0.0396 val 0.1842 acc 0.9603 (34s)
+4744.2s 236 [ResNet50 s43] ep 10 train 0.0325 val 0.1657 acc 0.9642 (34s)
+4778.2s 237 [ResNet50 s43] ep 11 train 0.0277 val 0.1667 acc 0.9652 (34s)
+4812.2s 238 [ResNet50 s43] ep 12 train 0.0273 val 0.1674 acc 0.9632 (34s)
+4814.9s 239 -> ResNet50_baseline_s43: 1487/1550 = 0.9594, macro F1 0.9544  (6.9 min; 1.33 h since start)
+4826.6s 240 [train] ResNet50_toplosses5_s43
+4860.9s 241 [ResNet50 s43] ep 01 train 1.3057 val 0.6847 acc 0.7766 (34s)
+4894.9s 242 [ResNet50 s43] ep 02 train 0.4870 val 0.4242 acc 0.8762 (34s)
+4928.9s 243 [ResNet50 s43] ep 03 train 0.2646 val 0.3030 acc 0.9004 (34s)
+4962.9s 244 [ResNet50 s43] ep 04 train 0.1759 val 0.2800 acc 0.9207 (34s)
+4996.9s 245 [ResNet50 s43] ep 05 train 0.1070 val 0.2426 acc 0.9304 (34s)
+5030.8s 246 [ResNet50 s43] ep 06 train 0.0915 val 0.2365 acc 0.9516 (34s)
+5064.9s 247 [ResNet50 s43] ep 07 train 0.0627 val 0.2361 acc 0.9478 (34s)
+5098.8s 248 [ResNet50 s43] ep 08 train 0.0519 val 0.1913 acc 0.9613 (34s)
+5132.8s 249 [ResNet50 s43] ep 09 train 0.0360 val 0.1919 acc 0.9613 (34s)
+5166.7s 250 [ResNet50 s43] ep 10 train 0.0317 val 0.2019 acc 0.9623 (34s)
+5200.7s 251 [ResNet50 s43] ep 11 train 0.0311 val 0.2042 acc 0.9632 (34s)
+5234.7s 252 [ResNet50 s43] ep 12 train 0.0248 val 0.1910 acc 0.9613 (34s)
+5237.4s 253 -> ResNet50_toplosses5_s43: 1478/1550 = 0.9535, macro F1 0.9505  (6.8 min; 1.45 h since start)
+5237.4s 254 [train] ResNet50_toplosses50_s43
+5271.5s 255 [ResNet50 s43] ep 01 train 1.3026 val 0.6496 acc 0.8046 (34s)
+5305.3s 256 [ResNet50 s43] ep 02 train 0.4515 val 0.4284 acc 0.8694 (34s)
+5339.1s 257 [ResNet50 s43] ep 03 train 0.2500 val 0.2983 acc 0.9110 (34s)
+5373.0s 258 [ResNet50 s43] ep 04 train 0.1545 val 0.3088 acc 0.9226 (34s)
+5406.9s 259 [ResNet50 s43] ep 05 train 0.0968 val 0.2121 acc 0.9507 (34s)
+5440.7s 260 [ResNet50 s43] ep 06 train 0.0723 val 0.2150 acc 0.9449 (34s)
+5474.5s 261 [ResNet50 s43] ep 07 train 0.0546 val 0.2123 acc 0.9526 (34s)
+5508.3s 262 [ResNet50 s43] ep 08 train 0.0377 val 0.1959 acc 0.9613 (34s)
+5542.0s 263 [ResNet50 s43] ep 09 train 0.0307 val 0.2092 acc 0.9613 (34s)
+5575.8s 264 [ResNet50 s43] ep 10 train 0.0208 val 0.2126 acc 0.9632 (34s)
+5609.6s 265 [ResNet50 s43] ep 11 train 0.0213 val 0.2100 acc 0.9642 (34s)
+5643.4s 266 [ResNet50 s43] ep 12 train 0.0200 val 0.2151 acc 0.9603 (34s)
+5643.4s 267 early stop at epoch 12
+5646.1s 268 -> ResNet50_toplosses50_s43: 1471/1550 = 0.9490, macro F1 0.9419  (6.8 min; 1.56 h since start)
+5646.1s 269 [train] ResNet50_toplosses100_s43
+5680.1s 270 [ResNet50 s43] ep 01 train 1.2764 val 0.6938 acc 0.7679 (34s)
+5713.8s 271 [ResNet50 s43] ep 02 train 0.4491 val 0.4653 acc 0.8704 (34s)
+5747.4s 272 [ResNet50 s43] ep 03 train 0.2367 val 0.3347 acc 0.9014 (34s)
+5781.2s 273 [ResNet50 s43] ep 04 train 0.1514 val 0.2932 acc 0.9236 (34s)
+5814.9s 274 [ResNet50 s43] ep 05 train 0.0970 val 0.2883 acc 0.9265 (34s)
+5848.6s 275 [ResNet50 s43] ep 06 train 0.0732 val 0.2427 acc 0.9526 (34s)
+5882.2s 276 [ResNet50 s43] ep 07 train 0.0518 val 0.2288 acc 0.9584 (34s)
+5915.8s 277 [ResNet50 s43] ep 08 train 0.0376 val 0.2254 acc 0.9574 (34s)
+5949.4s 278 [ResNet50 s43] ep 09 train 0.0243 val 0.2484 acc 0.9632 (34s)
+5983.0s 279 [ResNet50 s43] ep 10 train 0.0189 val 0.2358 acc 0.9516 (34s)
+6016.5s 280 [ResNet50 s43] ep 11 train 0.0183 val 0.2374 acc 0.9555 (34s)
+6050.2s 281 [ResNet50 s43] ep 12 train 0.0177 val 0.2424 acc 0.9516 (34s)
+6050.2s 282 early stop at epoch 12
+6052.8s 283 -> ResNet50_toplosses100_s43: 1483/1550 = 0.9568, macro F1 0.9517  (6.8 min; 1.67 h since start)
+6052.8s 284 [train] ResNet50_toplosses200_s43
+6086.4s 285 [ResNet50 s43] ep 01 train 1.3034 val 0.6090 acc 0.8075 (33s)
+6119.6s 286 [ResNet50 s43] ep 02 train 0.4434 val 0.3888 acc 0.8878 (33s)
+6152.9s 287 [ResNet50 s43] ep 03 train 0.2163 val 0.3621 acc 0.8975 (33s)
+6186.2s 288 [ResNet50 s43] ep 04 train 0.1291 val 0.2506 acc 0.9400 (33s)
+6219.4s 289 [ResNet50 s43] ep 05 train 0.0775 val 0.2323 acc 0.9507 (33s)
+6252.8s 290 [ResNet50 s43] ep 06 train 0.0584 val 0.2246 acc 0.9545 (33s)
+6285.9s 291 [ResNet50 s43] ep 07 train 0.0393 val 0.2659 acc 0.9487 (33s)
+6319.1s 292 [ResNet50 s43] ep 08 train 0.0313 val 0.2232 acc 0.9584 (33s)
+6352.3s 293 [ResNet50 s43] ep 09 train 0.0218 val 0.2347 acc 0.9584 (33s)
+6385.5s 294 [ResNet50 s43] ep 10 train 0.0195 val 0.2500 acc 0.9584 (33s)
+6418.7s 295 [ResNet50 s43] ep 11 train 0.0156 val 0.2388 acc 0.9584 (33s)
+6451.7s 296 [ResNet50 s43] ep 12 train 0.0136 val 0.2397 acc 0.9603 (33s)
+6451.7s 297 early stop at epoch 12
+6454.4s 298 -> ResNet50_toplosses200_s43: 1468/1550 = 0.9471, macro F1 0.9421  (6.7 min; 1.79 h since start)
+6454.4s 299 [train] ResNet50_conflict41_s43
+6488.6s 300 [ResNet50 s43] ep 01 train 1.2896 val 0.6448 acc 0.7969 (34s)
+6522.4s 301 [ResNet50 s43] ep 02 train 0.4608 val 0.4256 acc 0.8569 (34s)
+6556.3s 302 [ResNet50 s43] ep 03 train 0.2622 val 0.3452 acc 0.9052 (34s)
+6590.3s 303 [ResNet50 s43] ep 04 train 0.1539 val 0.2612 acc 0.9362 (34s)
+6624.2s 304 [ResNet50 s43] ep 05 train 0.1223 val 0.2494 acc 0.9265 (34s)
+6658.1s 305 [ResNet50 s43] ep 06 train 0.0829 val 0.2310 acc 0.9449 (34s)
+6692.0s 306 [ResNet50 s43] ep 07 train 0.0623 val 0.2280 acc 0.9458 (34s)
+6726.0s 307 [ResNet50 s43] ep 08 train 0.0461 val 0.2128 acc 0.9555 (34s)
+6759.8s 308 [ResNet50 s43] ep 09 train 0.0347 val 0.1995 acc 0.9603 (34s)
+6793.7s 309 [ResNet50 s43] ep 10 train 0.0302 val 0.1982 acc 0.9623 (34s)
+6827.5s 310 [ResNet50 s43] ep 11 train 0.0304 val 0.2047 acc 0.9603 (34s)
+6861.4s 311 [ResNet50 s43] ep 12 train 0.0252 val 0.2057 acc 0.9565 (34s)
+6864.0s 312 -> ResNet50_conflict41_s43: 1471/1550 = 0.9490, macro F1 0.9422  (6.8 min; 1.90 h since start)
+6864.0s 313 [train] ResNet50_random5_s43
+6898.3s 314 [ResNet50 s43] ep 01 train 1.3116 val 0.6598 acc 0.8037 (34s)
+6932.3s 315 [ResNet50 s43] ep 02 train 0.4672 val 0.4185 acc 0.8714 (34s)
+6966.3s 316 [ResNet50 s43] ep 03 train 0.2635 val 0.2925 acc 0.9120 (34s)
+7000.3s 317 [ResNet50 s43] ep 04 train 0.1738 val 0.2425 acc 0.9265 (34s)
+7034.3s 318 [ResNet50 s43] ep 05 train 0.1127 val 0.2351 acc 0.9429 (34s)
+7068.3s 319 [ResNet50 s43] ep 06 train 0.0799 val 0.2291 acc 0.9487 (34s)
+7102.4s 320 [ResNet50 s43] ep 07 train 0.0648 val 0.2042 acc 0.9584 (34s)
+7136.4s 321 [ResNet50 s43] ep 08 train 0.0488 val 0.1737 acc 0.9662 (34s)
+7170.4s 322 [ResNet50 s43] ep 09 train 0.0396 val 0.1863 acc 0.9652 (34s)
+7204.3s 323 [ResNet50 s43] ep 10 train 0.0325 val 0.1770 acc 0.9671 (34s)
+7238.1s 324 [ResNet50 s43] ep 11 train 0.0310 val 0.1814 acc 0.9662 (34s)
+7272.1s 325 [ResNet50 s43] ep 12 train 0.0253 val 0.1732 acc 0.9691 (34s)
+7274.8s 326 -> ResNet50_random5_s43: 1485/1550 = 0.9581, macro F1 0.9518  (6.8 min; 2.01 h since start)
+7274.8s 327 [train] ResNet50_random50_s43
+7308.9s 328 [ResNet50 s43] ep 01 train 1.3353 val 0.7168 acc 0.7631 (34s)
+7342.7s 329 [ResNet50 s43] ep 02 train 0.4876 val 0.4128 acc 0.8694 (34s)
+7376.6s 330 [ResNet50 s43] ep 03 train 0.2729 val 0.3517 acc 0.9081 (34s)
+7410.5s 331 [ResNet50 s43] ep 04 train 0.1670 val 0.2491 acc 0.9371 (34s)
+7444.3s 332 [ResNet50 s43] ep 05 train 0.1118 val 0.2582 acc 0.9449 (34s)
+7478.1s 333 [ResNet50 s43] ep 06 train 0.0812 val 0.2425 acc 0.9458 (34s)
+7511.9s 334 [ResNet50 s43] ep 07 train 0.0631 val 0.2312 acc 0.9594 (34s)
+7545.8s 335 [ResNet50 s43] ep 08 train 0.0479 val 0.2206 acc 0.9574 (34s)
+7579.6s 336 [ResNet50 s43] ep 09 train 0.0383 val 0.2355 acc 0.9507 (34s)
+7613.4s 337 [ResNet50 s43] ep 10 train 0.0325 val 0.2137 acc 0.9613 (34s)
+7647.1s 338 [ResNet50 s43] ep 11 train 0.0281 val 0.2145 acc 0.9584 (34s)
+7680.9s 339 [ResNet50 s43] ep 12 train 0.0252 val 0.2268 acc 0.9584 (34s)
+7683.5s 340 -> ResNet50_random50_s43: 1476/1550 = 0.9523, macro F1 0.9459  (6.8 min; 2.13 h since start)
+7683.5s 341 [train] ResNet50_random100_s43
+7717.6s 342 [ResNet50 s43] ep 01 train 1.2867 val 0.7578 acc 0.7631 (34s)
+7751.3s 343 [ResNet50 s43] ep 02 train 0.4709 val 0.3981 acc 0.8830 (34s)
+7785.0s 344 [ResNet50 s43] ep 03 train 0.2588 val 0.3033 acc 0.9207 (34s)
+7818.7s 345 [ResNet50 s43] ep 04 train 0.1636 val 0.2749 acc 0.9178 (34s)
+7852.3s 346 [ResNet50 s43] ep 05 train 0.1200 val 0.2109 acc 0.9497 (34s)
+7885.8s 347 [ResNet50 s43] ep 06 train 0.0897 val 0.1779 acc 0.9613 (33s)
+7919.3s 348 [ResNet50 s43] ep 07 train 0.0603 val 0.1903 acc 0.9536 (33s)
+7952.9s 349 [ResNet50 s43] ep 08 train 0.0506 val 0.1866 acc 0.9594 (34s)
+7986.5s 350 [ResNet50 s43] ep 09 train 0.0420 val 0.1921 acc 0.9642 (34s)
+8020.1s 351 [ResNet50 s43] ep 10 train 0.0315 val 0.1806 acc 0.9681 (34s)
+8020.1s 352 early stop at epoch 10
+8022.8s 353 -> ResNet50_random100_s43: 1468/1550 = 0.9471, macro F1 0.9398  (5.7 min; 2.22 h since start)
+8022.8s 354 [train] ResNet50_random200_s43
+8056.3s 355 [ResNet50 s43] ep 01 train 1.2819 val 0.6439 acc 0.8008 (33s)
+8089.6s 356 [ResNet50 s43] ep 02 train 0.4694 val 0.3713 acc 0.8936 (33s)
+8122.8s 357 [ResNet50 s43] ep 03 train 0.2616 val 0.3355 acc 0.9120 (33s)
+8156.0s 358 [ResNet50 s43] ep 04 train 0.1675 val 0.2179 acc 0.9420 (33s)
+8189.2s 359 [ResNet50 s43] ep 05 train 0.1227 val 0.1815 acc 0.9516 (33s)
+8222.4s 360 [ResNet50 s43] ep 06 train 0.0877 val 0.2057 acc 0.9536 (33s)
+8255.5s 361 [ResNet50 s43] ep 07 train 0.0595 val 0.1986 acc 0.9536 (33s)
+8288.6s 362 [ResNet50 s43] ep 08 train 0.0486 val 0.1873 acc 0.9555 (33s)
+8321.7s 363 [ResNet50 s43] ep 09 train 0.0386 val 0.2018 acc 0.9623 (33s)
+8321.7s 364 early stop at epoch 9
+8324.3s 365 -> ResNet50_random200_s43: 1462/1550 = 0.9432, macro F1 0.9346  (5.0 min; 2.30 h since start)
+8324.3s 366 [train] ResNet50_random41_s43
+8358.5s 367 [ResNet50 s43] ep 01 train 1.3140 val 0.6695 acc 0.7776 (34s)
+8392.5s 368 [ResNet50 s43] ep 02 train 0.4922 val 0.3990 acc 0.8946 (34s)
+8426.4s 369 [ResNet50 s43] ep 03 train 0.2840 val 0.3300 acc 0.8994 (34s)
+8460.3s 370 [ResNet50 s43] ep 04 train 0.1678 val 0.2427 acc 0.9304 (34s)
+8494.3s 371 [ResNet50 s43] ep 05 train 0.1238 val 0.2205 acc 0.9497 (34s)
+8528.3s 372 [ResNet50 s43] ep 06 train 0.0861 val 0.2098 acc 0.9507 (34s)
+8562.1s 373 [ResNet50 s43] ep 07 train 0.0663 val 0.1900 acc 0.9536 (34s)
+8596.0s 374 [ResNet50 s43] ep 08 train 0.0509 val 0.1870 acc 0.9594 (34s)
+8630.0s 375 [ResNet50 s43] ep 09 train 0.0390 val 0.1756 acc 0.9632 (34s)
+8663.8s 376 [ResNet50 s43] ep 10 train 0.0336 val 0.1751 acc 0.9642 (34s)
+8697.7s 377 [ResNet50 s43] ep 11 train 0.0302 val 0.1717 acc 0.9642 (34s)
+8731.7s 378 [ResNet50 s43] ep 12 train 0.0256 val 0.1752 acc 0.9662 (34s)
+8734.4s 379 -> ResNet50_random41_s43: 1483/1550 = 0.9568, macro F1 0.9513  (6.8 min; 2.42 h since start)
+8734.4s 380 [train] ResNet50_baseline_s44
+8768.9s 381 [ResNet50 s44] ep 01 train 1.3084 val 0.6369 acc 0.8085 (34s)
+8803.1s 382 [ResNet50 s44] ep 02 train 0.4671 val 0.4116 acc 0.8752 (34s)
+8837.2s 383 [ResNet50 s44] ep 03 train 0.2692 val 0.3127 acc 0.9101 (34s)
+8871.3s 384 [ResNet50 s44] ep 04 train 0.1565 val 0.2584 acc 0.9323 (34s)
+8905.3s 385 [ResNet50 s44] ep 05 train 0.1246 val 0.2200 acc 0.9400 (34s)
+8939.4s 386 [ResNet50 s44] ep 06 train 0.0832 val 0.1858 acc 0.9555 (34s)
+8973.4s 387 [ResNet50 s44] ep 07 train 0.0663 val 0.1860 acc 0.9603 (34s)
+9007.4s 388 [ResNet50 s44] ep 08 train 0.0454 val 0.2238 acc 0.9565 (34s)
+9041.4s 389 [ResNet50 s44] ep 09 train 0.0372 val 0.2038 acc 0.9613 (34s)
+9075.4s 390 [ResNet50 s44] ep 10 train 0.0343 val 0.2120 acc 0.9584 (34s)
+9075.4s 391 early stop at epoch 10
+9078.1s 392 -> ResNet50_baseline_s44: 1471/1550 = 0.9490, macro F1 0.9453  (5.7 min; 2.51 h since start)
+9089.8s 393 [train] ResNet50_toplosses5_s44
+9124.0s 394 [ResNet50 s44] ep 01 train 1.2930 val 0.6658 acc 0.7824 (34s)
+9158.0s 395 [ResNet50 s44] ep 02 train 0.4839 val 0.3954 acc 0.8859 (34s)
+9192.1s 396 [ResNet50 s44] ep 03 train 0.2680 val 0.3151 acc 0.9197 (34s)
+9226.1s 397 [ResNet50 s44] ep 04 train 0.1650 val 0.2832 acc 0.9255 (34s)
+9260.2s 398 [ResNet50 s44] ep 05 train 0.1203 val 0.2586 acc 0.9352 (34s)
+9294.2s 399 [ResNet50 s44] ep 06 train 0.0825 val 0.2190 acc 0.9507 (34s)
+9328.3s 400 [ResNet50 s44] ep 07 train 0.0657 val 0.1999 acc 0.9497 (34s)
+9362.5s 401 [ResNet50 s44] ep 08 train 0.0499 val 0.1999 acc 0.9478 (34s)
+9396.5s 402 [ResNet50 s44] ep 09 train 0.0407 val 0.1958 acc 0.9507 (34s)
+9430.4s 403 [ResNet50 s44] ep 10 train 0.0265 val 0.2055 acc 0.9536 (34s)
+9464.4s 404 [ResNet50 s44] ep 11 train 0.0264 val 0.2050 acc 0.9565 (34s)
+9498.4s 405 [ResNet50 s44] ep 12 train 0.0246 val 0.2016 acc 0.9516 (34s)
+9501.3s 406 -> ResNet50_toplosses5_s44: 1492/1550 = 0.9626, macro F1 0.9598  (6.9 min; 2.63 h since start)
+9501.3s 407 [train] ResNet50_toplosses50_s44
+9535.6s 408 [ResNet50 s44] ep 01 train 1.2803 val 0.6565 acc 0.8046 (34s)
+9569.4s 409 [ResNet50 s44] ep 02 train 0.4577 val 0.3877 acc 0.8820 (34s)
+9603.2s 410 [ResNet50 s44] ep 03 train 0.2438 val 0.3222 acc 0.9072 (34s)
+9637.0s 411 [ResNet50 s44] ep 04 train 0.1467 val 0.2760 acc 0.9323 (34s)
+9670.9s 412 [ResNet50 s44] ep 05 train 0.0965 val 0.2150 acc 0.9516 (34s)
+9704.7s 413 [ResNet50 s44] ep 06 train 0.0724 val 0.2639 acc 0.9439 (34s)
+9738.4s 414 [ResNet50 s44] ep 07 train 0.0531 val 0.2426 acc 0.9584 (34s)
+9772.0s 415 [ResNet50 s44] ep 08 train 0.0399 val 0.2159 acc 0.9632 (34s)
+9805.8s 416 [ResNet50 s44] ep 09 train 0.0356 val 0.2464 acc 0.9555 (34s)
+9805.8s 417 early stop at epoch 9
+9808.5s 418 -> ResNet50_toplosses50_s44: 1457/1550 = 0.9400, macro F1 0.9358  (5.1 min; 2.72 h since start)
+9808.5s 419 [train] ResNet50_toplosses100_s44
+9842.4s 420 [ResNet50 s44] ep 01 train 1.3018 val 0.6913 acc 0.7718 (33s)
+9876.1s 421 [ResNet50 s44] ep 02 train 0.4601 val 0.3722 acc 0.8946 (34s)
+9909.6s 422 [ResNet50 s44] ep 03 train 0.2372 val 0.3186 acc 0.9139 (34s)
+9943.2s 423 [ResNet50 s44] ep 04 train 0.1555 val 0.2566 acc 0.9381 (33s)
+9977.0s 424 [ResNet50 s44] ep 05 train 0.0973 val 0.2398 acc 0.9468 (34s)
+10010.7s 425 [ResNet50 s44] ep 06 train 0.0700 val 0.2202 acc 0.9497 (34s)
+10044.4s 426 [ResNet50 s44] ep 07 train 0.0464 val 0.2217 acc 0.9478 (34s)
+10078.0s 427 [ResNet50 s44] ep 08 train 0.0453 val 0.2357 acc 0.9565 (34s)
+10111.8s 428 [ResNet50 s44] ep 09 train 0.0345 val 0.2063 acc 0.9584 (34s)
+10145.4s 429 [ResNet50 s44] ep 10 train 0.0231 val 0.2410 acc 0.9632 (34s)
+10179.1s 430 [ResNet50 s44] ep 11 train 0.0203 val 0.2367 acc 0.9555 (34s)
+10212.8s 431 [ResNet50 s44] ep 12 train 0.0178 val 0.2412 acc 0.9613 (34s)
+10215.4s 432 -> ResNet50_toplosses100_s44: 1477/1550 = 0.9529, macro F1 0.9453  (6.8 min; 2.83 h since start)
+10215.4s 433 [train] ResNet50_toplosses200_s44
+10249.1s 434 [ResNet50 s44] ep 01 train 1.2875 val 0.6698 acc 0.7727 (33s)
+10282.5s 435 [ResNet50 s44] ep 02 train 0.4324 val 0.4225 acc 0.8723 (33s)
+10315.9s 436 [ResNet50 s44] ep 03 train 0.2208 val 0.3305 acc 0.9091 (33s)
+10349.3s 437 [ResNet50 s44] ep 04 train 0.1278 val 0.2771 acc 0.9236 (33s)
+10382.7s 438 [ResNet50 s44] ep 05 train 0.0863 val 0.2766 acc 0.9371 (33s)
+10416.0s 439 [ResNet50 s44] ep 06 train 0.0542 val 0.2518 acc 0.9536 (33s)
+10449.3s 440 [ResNet50 s44] ep 07 train 0.0489 val 0.2573 acc 0.9516 (33s)
+10482.6s 441 [ResNet50 s44] ep 08 train 0.0326 val 0.2493 acc 0.9516 (33s)
+10515.9s 442 [ResNet50 s44] ep 09 train 0.0247 val 0.2429 acc 0.9536 (33s)
+10549.3s 443 [ResNet50 s44] ep 10 train 0.0202 val 0.2366 acc 0.9594 (33s)
+10582.6s 444 [ResNet50 s44] ep 11 train 0.0168 val 0.2295 acc 0.9574 (33s)
+10615.9s 445 [ResNet50 s44] ep 12 train 0.0165 val 0.2334 acc 0.9574 (33s)
+10618.5s 446 -> ResNet50_toplosses200_s44: 1463/1550 = 0.9439, macro F1 0.9350  (6.7 min; 2.94 h since start)
+10618.5s 447 [train] ResNet50_conflict41_s44
+10652.9s 448 [ResNet50 s44] ep 01 train 1.3102 val 0.6534 acc 0.8017 (34s)
+10686.8s 449 [ResNet50 s44] ep 02 train 0.4717 val 0.3781 acc 0.8956 (34s)
+10720.6s 450 [ResNet50 s44] ep 03 train 0.2492 val 0.2815 acc 0.9217 (34s)
+10754.6s 451 [ResNet50 s44] ep 04 train 0.1634 val 0.2495 acc 0.9391 (34s)
+10788.6s 452 [ResNet50 s44] ep 05 train 0.1161 val 0.2598 acc 0.9371 (34s)
+10822.5s 453 [ResNet50 s44] ep 06 train 0.0814 val 0.2247 acc 0.9487 (34s)
+10856.5s 454 [ResNet50 s44] ep 07 train 0.0571 val 0.1853 acc 0.9594 (34s)
+10890.3s 455 [ResNet50 s44] ep 08 train 0.0444 val 0.2052 acc 0.9574 (34s)
+10924.2s 456 [ResNet50 s44] ep 09 train 0.0338 val 0.2074 acc 0.9584 (34s)
+10958.1s 457 [ResNet50 s44] ep 10 train 0.0267 val 0.1896 acc 0.9584 (34s)
+10992.0s 458 [ResNet50 s44] ep 11 train 0.0243 val 0.1947 acc 0.9584 (34s)
+10992.0s 459 early stop at epoch 11
+10994.6s 460 -> ResNet50_conflict41_s44: 1476/1550 = 0.9523, macro F1 0.9475  (6.3 min; 3.05 h since start)
+10994.6s 461 [train] ResNet50_random5_s44
+11029.0s 462 [ResNet50 s44] ep 01 train 1.3093 val 0.6272 acc 0.7979 (34s)
+11063.1s 463 [ResNet50 s44] ep 02 train 0.4782 val 0.3659 acc 0.8917 (34s)
+11097.2s 464 [ResNet50 s44] ep 03 train 0.2587 val 0.2892 acc 0.9120 (34s)
+11131.4s 465 [ResNet50 s44] ep 04 train 0.1661 val 0.2540 acc 0.9333 (34s)
+11165.6s 466 [ResNet50 s44] ep 05 train 0.1196 val 0.2379 acc 0.9487 (34s)
+11199.6s 467 [ResNet50 s44] ep 06 train 0.0788 val 0.2535 acc 0.9410 (34s)
+11233.7s 468 [ResNet50 s44] ep 07 train 0.0561 val 0.2184 acc 0.9516 (34s)
+11267.8s 469 [ResNet50 s44] ep 08 train 0.0430 val 0.1950 acc 0.9574 (34s)
+11301.9s 470 [ResNet50 s44] ep 09 train 0.0402 val 0.2141 acc 0.9507 (34s)
+11335.9s 471 [ResNet50 s44] ep 10 train 0.0330 val 0.2048 acc 0.9603 (34s)
+11369.9s 472 [ResNet50 s44] ep 11 train 0.0277 val 0.2082 acc 0.9545 (34s)
+11404.0s 473 [ResNet50 s44] ep 12 train 0.0255 val 0.2100 acc 0.9555 (34s)
+11404.0s 474 early stop at epoch 12
+11406.7s 475 -> ResNet50_random5_s44: 1470/1550 = 0.9484, macro F1 0.9435  (6.9 min; 3.16 h since start)
+11406.7s 476 [train] ResNet50_random50_s44
+11441.0s 477 [ResNet50 s44] ep 01 train 1.3073 val 0.7506 acc 0.7766 (34s)
+11475.0s 478 [ResNet50 s44] ep 02 train 0.4828 val 0.3847 acc 0.8810 (34s)
+11508.9s 479 [ResNet50 s44] ep 03 train 0.2616 val 0.2926 acc 0.9304 (34s)
+11542.9s 480 [ResNet50 s44] ep 04 train 0.1739 val 0.2371 acc 0.9429 (34s)
+11576.8s 481 [ResNet50 s44] ep 05 train 0.1180 val 0.2317 acc 0.9458 (34s)
+11610.6s 482 [ResNet50 s44] ep 06 train 0.0828 val 0.2019 acc 0.9545 (34s)
+11644.6s 483 [ResNet50 s44] ep 07 train 0.0650 val 0.1846 acc 0.9555 (34s)
+11678.4s 484 [ResNet50 s44] ep 08 train 0.0478 val 0.1941 acc 0.9555 (34s)
+11712.3s 485 [ResNet50 s44] ep 09 train 0.0398 val 0.1845 acc 0.9545 (34s)
+11746.2s 486 [ResNet50 s44] ep 10 train 0.0330 val 0.1672 acc 0.9671 (34s)
+11780.2s 487 [ResNet50 s44] ep 11 train 0.0279 val 0.1757 acc 0.9642 (34s)
+11814.1s 488 [ResNet50 s44] ep 12 train 0.0248 val 0.1744 acc 0.9642 (34s)
+11816.7s 489 -> ResNet50_random50_s44: 1476/1550 = 0.9523, macro F1 0.9476  (6.8 min; 3.28 h since start)
+11816.7s 490 [train] ResNet50_random100_s44
+11850.9s 491 [ResNet50 s44] ep 01 train 1.3078 val 0.7381 acc 0.7669 (34s)
+11884.6s 492 [ResNet50 s44] ep 02 train 0.4931 val 0.3885 acc 0.8772 (34s)
+11918.5s 493 [ResNet50 s44] ep 03 train 0.2671 val 0.2997 acc 0.9197 (34s)
+11952.2s 494 [ResNet50 s44] ep 04 train 0.1734 val 0.2573 acc 0.9342 (34s)
+11985.9s 495 [ResNet50 s44] ep 05 train 0.1140 val 0.2206 acc 0.9487 (34s)
+12019.7s 496 [ResNet50 s44] ep 06 train 0.0871 val 0.2163 acc 0.9516 (34s)
+12053.4s 497 [ResNet50 s44] ep 07 train 0.0614 val 0.1901 acc 0.9507 (34s)
+12087.1s 498 [ResNet50 s44] ep 08 train 0.0470 val 0.1773 acc 0.9584 (34s)
+12120.8s 499 [ResNet50 s44] ep 09 train 0.0401 val 0.1818 acc 0.9652 (34s)
+12154.5s 500 [ResNet50 s44] ep 10 train 0.0338 val 0.1570 acc 0.9642 (34s)
+12188.1s 501 [ResNet50 s44] ep 11 train 0.0295 val 0.1810 acc 0.9642 (34s)
+12221.8s 502 [ResNet50 s44] ep 12 train 0.0280 val 0.1788 acc 0.9632 (34s)
+12224.4s 503 -> ResNet50_random100_s44: 1480/1550 = 0.9548, macro F1 0.9502  (6.8 min; 3.39 h since start)
+12224.4s 504 [train] ResNet50_random200_s44
+12258.1s 505 [ResNet50 s44] ep 01 train 1.3329 val 0.7213 acc 0.7708 (33s)
+12291.4s 506 [ResNet50 s44] ep 02 train 0.5072 val 0.4210 acc 0.8762 (33s)
+12324.7s 507 [ResNet50 s44] ep 03 train 0.2602 val 0.3176 acc 0.9149 (33s)
+12357.9s 508 [ResNet50 s44] ep 04 train 0.1719 val 0.2636 acc 0.9352 (33s)
+12391.3s 509 [ResNet50 s44] ep 05 train 0.1150 val 0.2388 acc 0.9391 (33s)
+12424.6s 510 [ResNet50 s44] ep 06 train 0.0903 val 0.1906 acc 0.9642 (33s)
+12457.9s 511 [ResNet50 s44] ep 07 train 0.0616 val 0.2146 acc 0.9555 (33s)
+12491.2s 512 [ResNet50 s44] ep 08 train 0.0540 val 0.2053 acc 0.9536 (33s)
+12524.4s 513 [ResNet50 s44] ep 09 train 0.0389 val 0.2095 acc 0.9603 (33s)
+12557.7s 514 [ResNet50 s44] ep 10 train 0.0348 val 0.2069 acc 0.9603 (33s)
+12557.7s 515 early stop at epoch 10
+12560.4s 516 -> ResNet50_random200_s44: 1487/1550 = 0.9594, macro F1 0.9568  (5.6 min; 3.48 h since start)
+12560.4s 517 [train] ResNet50_random41_s44
+12594.7s 518 [ResNet50 s44] ep 01 train 1.3220 val 0.7629 acc 0.7515 (34s)
+12628.7s 519 [ResNet50 s44] ep 02 train 0.4940 val 0.3999 acc 0.8907 (34s)
+12662.7s 520 [ResNet50 s44] ep 03 train 0.2648 val 0.2644 acc 0.9313 (34s)
+12696.6s 521 [ResNet50 s44] ep 04 train 0.1706 val 0.2871 acc 0.9323 (34s)
+12730.7s 522 [ResNet50 s44] ep 05 train 0.1184 val 0.2274 acc 0.9497 (34s)
+12764.6s 523 [ResNet50 s44] ep 06 train 0.0858 val 0.1972 acc 0.9526 (34s)
+12798.5s 524 [ResNet50 s44] ep 07 train 0.0600 val 0.1926 acc 0.9516 (34s)
+12832.3s 525 [ResNet50 s44] ep 08 train 0.0493 val 0.1999 acc 0.9555 (34s)
+12866.1s 526 [ResNet50 s44] ep 09 train 0.0394 val 0.2030 acc 0.9613 (34s)
+12900.1s 527 [ResNet50 s44] ep 10 train 0.0339 val 0.1902 acc 0.9526 (34s)
+12934.1s 528 [ResNet50 s44] ep 11 train 0.0281 val 0.1917 acc 0.9613 (34s)
+12968.0s 529 [ResNet50 s44] ep 12 train 0.0273 val 0.1836 acc 0.9603 (34s)
+12970.7s 530 -> ResNet50_random41_s44: 1479/1550 = 0.9542, macro F1 0.9483  (6.8 min; 3.60 h since start)
+12970.7s 531 [train] ResNet50_baseline_s45
+13005.2s 532 [ResNet50 s45] ep 01 train 1.2966 val 0.7100 acc 0.7563 (34s)
+13039.3s 533 [ResNet50 s45] ep 02 train 0.4800 val 0.3663 acc 0.8839 (34s)
+13073.4s 534 [ResNet50 s45] ep 03 train 0.2838 val 0.2831 acc 0.9110 (34s)
+13107.5s 535 [ResNet50 s45] ep 04 train 0.1756 val 0.2186 acc 0.9313 (34s)
+13141.6s 536 [ResNet50 s45] ep 05 train 0.1228 val 0.2061 acc 0.9507 (34s)
+13175.8s 537 [ResNet50 s45] ep 06 train 0.0918 val 0.1962 acc 0.9497 (34s)
+13209.8s 538 [ResNet50 s45] ep 07 train 0.0727 val 0.1815 acc 0.9545 (34s)
+13243.9s 539 [ResNet50 s45] ep 08 train 0.0554 val 0.1581 acc 0.9613 (34s)
+13278.0s 540 [ResNet50 s45] ep 09 train 0.0428 val 0.1693 acc 0.9613 (34s)
+13312.0s 541 [ResNet50 s45] ep 10 train 0.0329 val 0.1688 acc 0.9613 (34s)
+13346.1s 542 [ResNet50 s45] ep 11 train 0.0279 val 0.1746 acc 0.9613 (34s)
+13380.2s 543 [ResNet50 s45] ep 12 train 0.0258 val 0.1797 acc 0.9613 (34s)
+13380.2s 544 early stop at epoch 12
+13382.9s 545 -> ResNet50_baseline_s45: 1471/1550 = 0.9490, macro F1 0.9433  (6.9 min; 3.71 h since start)
+13394.5s 546 [train] ResNet50_toplosses5_s45
+13428.8s 547 [ResNet50 s45] ep 01 train 1.3083 val 0.6497 acc 0.7950 (34s)
+13463.0s 548 [ResNet50 s45] ep 02 train 0.4687 val 0.4324 acc 0.8694 (34s)
+13497.0s 549 [ResNet50 s45] ep 03 train 0.2630 val 0.2921 acc 0.9246 (34s)
+13531.1s 550 [ResNet50 s45] ep 04 train 0.1694 val 0.2518 acc 0.9217 (34s)
+13565.2s 551 [ResNet50 s45] ep 05 train 0.1116 val 0.2201 acc 0.9507 (34s)
+13599.3s 552 [ResNet50 s45] ep 06 train 0.0802 val 0.1894 acc 0.9526 (34s)
+13633.2s 553 [ResNet50 s45] ep 07 train 0.0596 val 0.2171 acc 0.9478 (34s)
+13667.1s 554 [ResNet50 s45] ep 08 train 0.0468 val 0.2092 acc 0.9613 (34s)
+13701.2s 555 [ResNet50 s45] ep 09 train 0.0403 val 0.1869 acc 0.9603 (34s)
+13735.3s 556 [ResNet50 s45] ep 10 train 0.0333 val 0.1841 acc 0.9613 (34s)
+13769.3s 557 [ResNet50 s45] ep 11 train 0.0258 val 0.1833 acc 0.9594 (34s)
+13803.3s 558 [ResNet50 s45] ep 12 train 0.0258 val 0.1833 acc 0.9652 (34s)
+13805.9s 559 -> ResNet50_toplosses5_s45: 1479/1550 = 0.9542, macro F1 0.9493  (6.9 min; 3.83 h since start)
+13805.9s 560 [train] ResNet50_toplosses50_s45
+13840.1s 561 [ResNet50 s45] ep 01 train 1.2811 val 0.6434 acc 0.7959 (34s)
+13874.0s 562 [ResNet50 s45] ep 02 train 0.4572 val 0.4641 acc 0.8656 (34s)
+13907.9s 563 [ResNet50 s45] ep 03 train 0.2480 val 0.2833 acc 0.9246 (34s)
+13941.8s 564 [ResNet50 s45] ep 04 train 0.1411 val 0.2753 acc 0.9226 (34s)
+13975.6s 565 [ResNet50 s45] ep 05 train 0.1027 val 0.2479 acc 0.9507 (34s)
+14009.5s 566 [ResNet50 s45] ep 06 train 0.0701 val 0.2214 acc 0.9468 (34s)
+14043.5s 567 [ResNet50 s45] ep 07 train 0.0601 val 0.1745 acc 0.9545 (34s)
+14077.3s 568 [ResNet50 s45] ep 08 train 0.0352 val 0.1579 acc 0.9536 (34s)
+14111.0s 569 [ResNet50 s45] ep 09 train 0.0298 val 0.1819 acc 0.9584 (34s)
+14144.8s 570 [ResNet50 s45] ep 10 train 0.0238 val 0.1737 acc 0.9603 (34s)
+14178.6s 571 [ResNet50 s45] ep 11 train 0.0192 val 0.1696 acc 0.9613 (34s)
+14212.5s 572 [ResNet50 s45] ep 12 train 0.0203 val 0.1715 acc 0.9594 (34s)
+14212.5s 573 early stop at epoch 12
+14215.1s 574 -> ResNet50_toplosses50_s45: 1470/1550 = 0.9484, macro F1 0.9397  (6.8 min; 3.94 h since start)
+14215.1s 575 [train] ResNet50_toplosses100_s45
+14249.2s 576 [ResNet50 s45] ep 01 train 1.3063 val 0.7444 acc 0.7795 (34s)
+14283.0s 577 [ResNet50 s45] ep 02 train 0.4642 val 0.4541 acc 0.8578 (34s)
+14316.7s 578 [ResNet50 s45] ep 03 train 0.2384 val 0.3117 acc 0.9091 (34s)
+14350.4s 579 [ResNet50 s45] ep 04 train 0.1508 val 0.2133 acc 0.9352 (34s)
+14384.0s 580 [ResNet50 s45] ep 05 train 0.0923 val 0.2321 acc 0.9420 (34s)
+14417.7s 581 [ResNet50 s45] ep 06 train 0.0639 val 0.1798 acc 0.9555 (34s)
+14451.3s 582 [ResNet50 s45] ep 07 train 0.0468 val 0.1921 acc 0.9545 (34s)
+14484.8s 583 [ResNet50 s45] ep 08 train 0.0371 val 0.1811 acc 0.9594 (34s)
+14518.3s 584 [ResNet50 s45] ep 09 train 0.0302 val 0.1909 acc 0.9613 (33s)
+14551.8s 585 [ResNet50 s45] ep 10 train 0.0216 val 0.1890 acc 0.9603 (33s)
+14551.8s 586 early stop at epoch 10
+14554.5s 587 -> ResNet50_toplosses100_s45: 1449/1550 = 0.9348, macro F1 0.9253  (5.7 min; 4.04 h since start)
+14554.5s 588 [train] ResNet50_toplosses200_s45
+14588.1s 589 [ResNet50 s45] ep 01 train 1.2676 val 0.7174 acc 0.7602 (33s)
+14621.4s 590 [ResNet50 s45] ep 02 train 0.4604 val 0.4585 acc 0.8675 (33s)
+14654.8s 591 [ResNet50 s45] ep 03 train 0.2296 val 0.3390 acc 0.9052 (33s)
+14688.0s 592 [ResNet50 s45] ep 04 train 0.1510 val 0.3036 acc 0.9255 (33s)
+14721.2s 593 [ResNet50 s45] ep 05 train 0.0838 val 0.2765 acc 0.9352 (33s)
+14754.4s 594 [ResNet50 s45] ep 06 train 0.0599 val 0.2305 acc 0.9468 (33s)
+14787.6s 595 [ResNet50 s45] ep 07 train 0.0478 val 0.2444 acc 0.9439 (33s)
+14820.7s 596 [ResNet50 s45] ep 08 train 0.0340 val 0.2375 acc 0.9478 (33s)
+14853.8s 597 [ResNet50 s45] ep 09 train 0.0251 val 0.2348 acc 0.9545 (33s)
+14887.0s 598 [ResNet50 s45] ep 10 train 0.0218 val 0.2264 acc 0.9565 (33s)
+14920.2s 599 [ResNet50 s45] ep 11 train 0.0168 val 0.2349 acc 0.9516 (33s)
+14953.5s 600 [ResNet50 s45] ep 12 train 0.0177 val 0.2337 acc 0.9555 (33s)
+14956.1s 601 -> ResNet50_toplosses200_s45: 1465/1550 = 0.9452, macro F1 0.9359  (6.7 min; 4.15 h since start)
+14956.1s 602 [train] ResNet50_conflict41_s45
+14990.4s 603 [ResNet50 s45] ep 01 train 1.3027 val 0.6823 acc 0.7650 (34s)
+15024.3s 604 [ResNet50 s45] ep 02 train 0.4713 val 0.3871 acc 0.8859 (34s)
+15058.2s 605 [ResNet50 s45] ep 03 train 0.2671 val 0.2597 acc 0.9333 (34s)
+15092.1s 606 [ResNet50 s45] ep 04 train 0.1607 val 0.2410 acc 0.9381 (34s)
+15126.0s 607 [ResNet50 s45] ep 05 train 0.1068 val 0.2251 acc 0.9458 (34s)
+15159.8s 608 [ResNet50 s45] ep 06 train 0.0774 val 0.2283 acc 0.9478 (34s)
+15193.8s 609 [ResNet50 s45] ep 07 train 0.0548 val 0.2237 acc 0.9526 (34s)
+15227.7s 610 [ResNet50 s45] ep 08 train 0.0454 val 0.2168 acc 0.9565 (34s)
+15261.8s 611 [ResNet50 s45] ep 09 train 0.0373 val 0.2120 acc 0.9555 (34s)
+15295.8s 612 [ResNet50 s45] ep 10 train 0.0309 val 0.2107 acc 0.9584 (34s)
+15329.7s 613 [ResNet50 s45] ep 11 train 0.0240 val 0.2103 acc 0.9526 (34s)
+15363.6s 614 [ResNet50 s45] ep 12 train 0.0219 val 0.2109 acc 0.9545 (34s)
+15366.2s 615 -> ResNet50_conflict41_s45: 1478/1550 = 0.9535, macro F1 0.9476  (6.8 min; 4.26 h since start)
+15366.2s 616 [train] ResNet50_random5_s45
+15400.5s 617 [ResNet50 s45] ep 01 train 1.3071 val 0.6555 acc 0.7930 (34s)
+15434.7s 618 [ResNet50 s45] ep 02 train 0.4718 val 0.4268 acc 0.8646 (34s)
+15468.9s 619 [ResNet50 s45] ep 03 train 0.2693 val 0.3518 acc 0.9004 (34s)
+15502.9s 620 [ResNet50 s45] ep 04 train 0.1681 val 0.3155 acc 0.9101 (34s)
+15536.9s 621 [ResNet50 s45] ep 05 train 0.1108 val 0.2191 acc 0.9478 (34s)
+15570.9s 622 [ResNet50 s45] ep 06 train 0.0880 val 0.2240 acc 0.9410 (34s)
+15604.9s 623 [ResNet50 s45] ep 07 train 0.0636 val 0.2183 acc 0.9526 (34s)
+15639.0s 624 [ResNet50 s45] ep 08 train 0.0472 val 0.1949 acc 0.9584 (34s)
+15673.0s 625 [ResNet50 s45] ep 09 train 0.0397 val 0.1802 acc 0.9613 (34s)
+15707.0s 626 [ResNet50 s45] ep 10 train 0.0335 val 0.1847 acc 0.9623 (34s)
+15740.9s 627 [ResNet50 s45] ep 11 train 0.0305 val 0.1824 acc 0.9584 (34s)
+15774.9s 628 [ResNet50 s45] ep 12 train 0.0242 val 0.1898 acc 0.9555 (34s)
+15777.6s 629 -> ResNet50_random5_s45: 1480/1550 = 0.9548, macro F1 0.9482  (6.9 min; 4.38 h since start)
+15777.6s 630 [train] ResNet50_random50_s45
+15811.9s 631 [ResNet50 s45] ep 01 train 1.3061 val 0.6765 acc 0.7795 (34s)
+15845.8s 632 [ResNet50 s45] ep 02 train 0.4795 val 0.4107 acc 0.8810 (34s)
+15879.7s 633 [ResNet50 s45] ep 03 train 0.2698 val 0.3260 acc 0.9159 (34s)
+15913.5s 634 [ResNet50 s45] ep 04 train 0.1679 val 0.2444 acc 0.9304 (34s)
+15947.4s 635 [ResNet50 s45] ep 05 train 0.1258 val 0.2179 acc 0.9439 (34s)
+15981.4s 636 [ResNet50 s45] ep 06 train 0.0930 val 0.2144 acc 0.9507 (34s)
+16015.2s 637 [ResNet50 s45] ep 07 train 0.0694 val 0.1968 acc 0.9574 (34s)
+16049.1s 638 [ResNet50 s45] ep 08 train 0.0437 val 0.1866 acc 0.9565 (34s)
+16083.0s 639 [ResNet50 s45] ep 09 train 0.0402 val 0.1761 acc 0.9623 (34s)
+16117.0s 640 [ResNet50 s45] ep 10 train 0.0269 val 0.1891 acc 0.9642 (34s)
+16150.8s 641 [ResNet50 s45] ep 11 train 0.0269 val 0.1914 acc 0.9613 (34s)
+16184.7s 642 [ResNet50 s45] ep 12 train 0.0267 val 0.1866 acc 0.9603 (34s)
+16187.3s 643 -> ResNet50_random50_s45: 1490/1550 = 0.9613, macro F1 0.9549  (6.8 min; 4.49 h since start)
+16187.3s 644 [train] ResNet50_random100_s45
+16221.3s 645 [ResNet50 s45] ep 01 train 1.3021 val 0.6189 acc 0.8124 (34s)
+16255.0s 646 [ResNet50 s45] ep 02 train 0.4736 val 0.3630 acc 0.8839 (34s)
+16288.8s 647 [ResNet50 s45] ep 03 train 0.2554 val 0.3748 acc 0.8926 (34s)
+16322.5s 648 [ResNet50 s45] ep 04 train 0.1754 val 0.2429 acc 0.9371 (34s)
+16356.2s 649 [ResNet50 s45] ep 05 train 0.1159 val 0.2653 acc 0.9342 (34s)
+16389.9s 650 [ResNet50 s45] ep 06 train 0.0898 val 0.2060 acc 0.9516 (34s)
+16423.7s 651 [ResNet50 s45] ep 07 train 0.0563 val 0.1836 acc 0.9632 (34s)
+16457.2s 652 [ResNet50 s45] ep 08 train 0.0543 val 0.1843 acc 0.9555 (34s)
+16490.9s 653 [ResNet50 s45] ep 09 train 0.0408 val 0.1965 acc 0.9574 (34s)
+16524.6s 654 [ResNet50 s45] ep 10 train 0.0300 val 0.1738 acc 0.9623 (34s)
+16558.2s 655 [ResNet50 s45] ep 11 train 0.0291 val 0.1741 acc 0.9652 (34s)
+16592.0s 656 [ResNet50 s45] ep 12 train 0.0247 val 0.1648 acc 0.9642 (34s)
+16594.6s 657 -> ResNet50_random100_s45: 1476/1550 = 0.9523, macro F1 0.9463  (6.8 min; 4.60 h since start)
+16594.6s 658 [train] ResNet50_random200_s45
+16628.2s 659 [ResNet50 s45] ep 01 train 1.3151 val 0.6887 acc 0.7911 (33s)
+16661.5s 660 [ResNet50 s45] ep 02 train 0.4943 val 0.3905 acc 0.8801 (33s)
+16694.8s 661 [ResNet50 s45] ep 03 train 0.2814 val 0.3114 acc 0.9033 (33s)
+16728.1s 662 [ResNet50 s45] ep 04 train 0.1840 val 0.2724 acc 0.9294 (33s)
+16761.3s 663 [ResNet50 s45] ep 05 train 0.1337 val 0.2439 acc 0.9410 (33s)
+16794.5s 664 [ResNet50 s45] ep 06 train 0.0928 val 0.2530 acc 0.9526 (33s)
+16827.8s 665 [ResNet50 s45] ep 07 train 0.0643 val 0.2113 acc 0.9487 (33s)
+16861.0s 666 [ResNet50 s45] ep 08 train 0.0563 val 0.2366 acc 0.9507 (33s)
+16894.3s 667 [ResNet50 s45] ep 09 train 0.0428 val 0.1940 acc 0.9584 (33s)
+16927.5s 668 [ResNet50 s45] ep 10 train 0.0395 val 0.2041 acc 0.9584 (33s)
+16960.7s 669 [ResNet50 s45] ep 11 train 0.0303 val 0.2079 acc 0.9594 (33s)
+16993.9s 670 [ResNet50 s45] ep 12 train 0.0283 val 0.2045 acc 0.9574 (33s)
+16996.5s 671 -> ResNet50_random200_s45: 1473/1550 = 0.9503, macro F1 0.9459  (6.7 min; 4.71 h since start)
+16996.5s 672 [train] ResNet50_random41_s45
+17030.8s 673 [ResNet50 s45] ep 01 train 1.2920 val 0.6355 acc 0.8056 (34s)
+17064.7s 674 [ResNet50 s45] ep 02 train 0.4580 val 0.3598 acc 0.8888 (34s)
+17098.7s 675 [ResNet50 s45] ep 03 train 0.2698 val 0.2890 acc 0.9255 (34s)
+17132.8s 676 [ResNet50 s45] ep 04 train 0.1745 val 0.2316 acc 0.9468 (34s)
+17166.6s 677 [ResNet50 s45] ep 05 train 0.1153 val 0.2109 acc 0.9507 (34s)
+17200.4s 678 [ResNet50 s45] ep 06 train 0.0884 val 0.1767 acc 0.9565 (34s)
+17234.3s 679 [ResNet50 s45] ep 07 train 0.0631 val 0.2063 acc 0.9516 (34s)
+17268.2s 680 [ResNet50 s45] ep 08 train 0.0506 val 0.2017 acc 0.9603 (34s)
+17302.1s 681 [ResNet50 s45] ep 09 train 0.0364 val 0.1935 acc 0.9632 (34s)
+17336.0s 682 [ResNet50 s45] ep 10 train 0.0376 val 0.1870 acc 0.9613 (34s)
+17336.0s 683 early stop at epoch 10
+17338.6s 684 -> ResNet50_random41_s45: 1467/1550 = 0.9465, macro F1 0.9395  (5.7 min; 4.81 h since start)
+17338.6s 685 [train] ResNet50_baseline_s46
+17373.1s 686 [ResNet50 s46] ep 01 train 1.2888 val 0.6569 acc 0.7901 (34s)
+17407.3s 687 [ResNet50 s46] ep 02 train 0.4765 val 0.4165 acc 0.8830 (34s)
+17441.4s 688 [ResNet50 s46] ep 03 train 0.2679 val 0.2998 acc 0.9178 (34s)
+17475.4s 689 [ResNet50 s46] ep 04 train 0.1736 val 0.3180 acc 0.9226 (34s)
+17509.5s 690 [ResNet50 s46] ep 05 train 0.1242 val 0.2346 acc 0.9391 (34s)
+17543.6s 691 [ResNet50 s46] ep 06 train 0.0858 val 0.2222 acc 0.9526 (34s)
+17577.7s 692 [ResNet50 s46] ep 07 train 0.0668 val 0.2098 acc 0.9497 (34s)
+17611.9s 693 [ResNet50 s46] ep 08 train 0.0557 val 0.2075 acc 0.9507 (34s)
+17646.0s 694 [ResNet50 s46] ep 09 train 0.0429 val 0.2032 acc 0.9555 (34s)
+17680.1s 695 [ResNet50 s46] ep 10 train 0.0362 val 0.1982 acc 0.9603 (34s)
+17714.1s 696 [ResNet50 s46] ep 11 train 0.0299 val 0.2014 acc 0.9594 (34s)
+17748.3s 697 [ResNet50 s46] ep 12 train 0.0290 val 0.1952 acc 0.9632 (34s)
+17751.0s 698 -> ResNet50_baseline_s46: 1481/1550 = 0.9555, macro F1 0.9476  (6.9 min; 4.92 h since start)
+17762.8s 699 [train] ResNet50_toplosses5_s46
+17797.2s 700 [ResNet50 s46] ep 01 train 1.2856 val 0.6731 acc 0.7882 (34s)
+17831.2s 701 [ResNet50 s46] ep 02 train 0.4653 val 0.4392 acc 0.8762 (34s)
+17865.3s 702 [ResNet50 s46] ep 03 train 0.2494 val 0.2942 acc 0.9168 (34s)
+17899.2s 703 [ResNet50 s46] ep 04 train 0.1584 val 0.2803 acc 0.9323 (34s)
+17933.3s 704 [ResNet50 s46] ep 05 train 0.1163 val 0.2601 acc 0.9449 (34s)
+17967.5s 705 [ResNet50 s46] ep 06 train 0.0761 val 0.2249 acc 0.9429 (34s)
+18001.6s 706 [ResNet50 s46] ep 07 train 0.0582 val 0.2169 acc 0.9487 (34s)
+18035.7s 707 [ResNet50 s46] ep 08 train 0.0464 val 0.2189 acc 0.9545 (34s)
+18069.8s 708 [ResNet50 s46] ep 09 train 0.0305 val 0.1996 acc 0.9603 (34s)
+18103.7s 709 [ResNet50 s46] ep 10 train 0.0298 val 0.2051 acc 0.9632 (34s)
+18137.9s 710 [ResNet50 s46] ep 11 train 0.0266 val 0.1935 acc 0.9632 (34s)
+18172.0s 711 [ResNet50 s46] ep 12 train 0.0249 val 0.2013 acc 0.9594 (34s)
+18174.6s 712 -> ResNet50_toplosses5_s46: 1478/1550 = 0.9535, macro F1 0.9511  (6.9 min; 5.04 h since start)
+18174.6s 713 [train] ResNet50_toplosses50_s46
+18209.0s 714 [ResNet50 s46] ep 01 train 1.2700 val 0.6763 acc 0.7747 (34s)
+18242.9s 715 [ResNet50 s46] ep 02 train 0.4374 val 0.3635 acc 0.8946 (34s)
+18276.8s 716 [ResNet50 s46] ep 03 train 0.2258 val 0.2736 acc 0.9275 (34s)
+18310.7s 717 [ResNet50 s46] ep 04 train 0.1375 val 0.3220 acc 0.9207 (34s)
+18344.5s 718 [ResNet50 s46] ep 05 train 0.0939 val 0.2844 acc 0.9246 (34s)
+18378.3s 719 [ResNet50 s46] ep 06 train 0.0677 val 0.2365 acc 0.9487 (34s)
+18412.2s 720 [ResNet50 s46] ep 07 train 0.0533 val 0.2227 acc 0.9555 (34s)
+18446.1s 721 [ResNet50 s46] ep 08 train 0.0386 val 0.2139 acc 0.9555 (34s)
+18480.1s 722 [ResNet50 s46] ep 09 train 0.0271 val 0.2204 acc 0.9565 (34s)
+18514.0s 723 [ResNet50 s46] ep 10 train 0.0187 val 0.2061 acc 0.9574 (34s)
+18547.8s 724 [ResNet50 s46] ep 11 train 0.0225 val 0.2118 acc 0.9613 (34s)
+18581.6s 725 [ResNet50 s46] ep 12 train 0.0170 val 0.2128 acc 0.9594 (34s)
+18584.2s 726 -> ResNet50_toplosses50_s46: 1480/1550 = 0.9548, macro F1 0.9477  (6.8 min; 5.15 h since start)
+18584.2s 727 [train] ResNet50_toplosses100_s46
+18618.4s 728 [ResNet50 s46] ep 01 train 1.2634 val 0.6790 acc 0.7872 (34s)
+18652.2s 729 [ResNet50 s46] ep 02 train 0.4552 val 0.3990 acc 0.8926 (34s)
+18685.9s 730 [ResNet50 s46] ep 03 train 0.2348 val 0.3283 acc 0.9130 (34s)
+18719.6s 731 [ResNet50 s46] ep 04 train 0.1410 val 0.3187 acc 0.9284 (34s)
+18753.2s 732 [ResNet50 s46] ep 05 train 0.0981 val 0.2537 acc 0.9400 (34s)
+18787.0s 733 [ResNet50 s46] ep 06 train 0.0685 val 0.2791 acc 0.9333 (34s)
+18820.7s 734 [ResNet50 s46] ep 07 train 0.0496 val 0.2498 acc 0.9410 (34s)
+18854.5s 735 [ResNet50 s46] ep 08 train 0.0370 val 0.1877 acc 0.9574 (34s)
+18888.0s 736 [ResNet50 s46] ep 09 train 0.0263 val 0.2129 acc 0.9603 (34s)
+18921.5s 737 [ResNet50 s46] ep 10 train 0.0205 val 0.1955 acc 0.9632 (34s)
+18955.2s 738 [ResNet50 s46] ep 11 train 0.0173 val 0.2141 acc 0.9603 (34s)
+18988.7s 739 [ResNet50 s46] ep 12 train 0.0163 val 0.1971 acc 0.9603 (34s)
+18988.7s 740 early stop at epoch 12
+18991.4s 741 -> ResNet50_toplosses100_s46: 1469/1550 = 0.9477, macro F1 0.9434  (6.8 min; 5.27 h since start)
+18991.4s 742 [train] ResNet50_toplosses200_s46
+19025.0s 743 [ResNet50 s46] ep 01 train 1.2641 val 0.6627 acc 0.7843 (33s)
+19058.4s 744 [ResNet50 s46] ep 02 train 0.4314 val 0.4147 acc 0.8820 (33s)
+19091.6s 745 [ResNet50 s46] ep 03 train 0.2399 val 0.3156 acc 0.9043 (33s)
+19124.9s 746 [ResNet50 s46] ep 04 train 0.1393 val 0.2875 acc 0.9265 (33s)
+19158.1s 747 [ResNet50 s46] ep 05 train 0.1053 val 0.2632 acc 0.9342 (33s)
+19191.3s 748 [ResNet50 s46] ep 06 train 0.0620 val 0.2738 acc 0.9323 (33s)
+19224.4s 749 [ResNet50 s46] ep 07 train 0.0451 val 0.2642 acc 0.9468 (33s)
+19257.8s 750 [ResNet50 s46] ep 08 train 0.0314 val 0.2536 acc 0.9545 (33s)
+19291.1s 751 [ResNet50 s46] ep 09 train 0.0235 val 0.2259 acc 0.9545 (33s)
+19324.3s 752 [ResNet50 s46] ep 10 train 0.0216 val 0.2292 acc 0.9594 (33s)
+19357.3s 753 [ResNet50 s46] ep 11 train 0.0184 val 0.2374 acc 0.9603 (33s)
+19390.6s 754 [ResNet50 s46] ep 12 train 0.0167 val 0.2376 acc 0.9603 (33s)
+19393.2s 755 -> ResNet50_toplosses200_s46: 1467/1550 = 0.9465, macro F1 0.9410  (6.7 min; 5.38 h since start)
+19393.2s 756 [train] ResNet50_conflict41_s46
+19427.5s 757 [ResNet50 s46] ep 01 train 1.2898 val 0.6681 acc 0.7853 (34s)
+19461.3s 758 [ResNet50 s46] ep 02 train 0.4592 val 0.4304 acc 0.8839 (34s)
+19495.2s 759 [ResNet50 s46] ep 03 train 0.2424 val 0.2885 acc 0.9188 (34s)
+19529.1s 760 [ResNet50 s46] ep 04 train 0.1509 val 0.2798 acc 0.9313 (34s)
+19563.0s 761 [ResNet50 s46] ep 05 train 0.1118 val 0.2361 acc 0.9449 (34s)
+19597.0s 762 [ResNet50 s46] ep 06 train 0.0849 val 0.2186 acc 0.9478 (34s)
+19630.9s 763 [ResNet50 s46] ep 07 train 0.0577 val 0.2247 acc 0.9516 (34s)
+19664.8s 764 [ResNet50 s46] ep 08 train 0.0486 val 0.2241 acc 0.9507 (34s)
+19698.6s 765 [ResNet50 s46] ep 09 train 0.0307 val 0.2258 acc 0.9555 (34s)
+19732.5s 766 [ResNet50 s46] ep 10 train 0.0252 val 0.2225 acc 0.9574 (34s)
+19732.5s 767 early stop at epoch 10
+19735.1s 768 -> ResNet50_conflict41_s46: 1457/1550 = 0.9400, macro F1 0.9254  (5.7 min; 5.47 h since start)
+19735.1s 769 [train] ResNet50_random5_s46
+19769.5s 770 [ResNet50 s46] ep 01 train 1.2944 val 0.7065 acc 0.7950 (34s)
+19803.6s 771 [ResNet50 s46] ep 02 train 0.4735 val 0.4209 acc 0.8791 (34s)
+19837.7s 772 [ResNet50 s46] ep 03 train 0.2523 val 0.2680 acc 0.9265 (34s)
+19871.8s 773 [ResNet50 s46] ep 04 train 0.1625 val 0.2455 acc 0.9391 (34s)
+19905.9s 774 [ResNet50 s46] ep 05 train 0.1221 val 0.2231 acc 0.9371 (34s)
+19940.1s 775 [ResNet50 s46] ep 06 train 0.0745 val 0.2107 acc 0.9516 (34s)
+19974.2s 776 [ResNet50 s46] ep 07 train 0.0591 val 0.2153 acc 0.9516 (34s)
+20008.4s 777 [ResNet50 s46] ep 08 train 0.0451 val 0.1991 acc 0.9603 (34s)
+20042.6s 778 [ResNet50 s46] ep 09 train 0.0401 val 0.1808 acc 0.9613 (34s)
+20076.7s 779 [ResNet50 s46] ep 10 train 0.0273 val 0.1767 acc 0.9632 (34s)
+20110.7s 780 [ResNet50 s46] ep 11 train 0.0252 val 0.1796 acc 0.9662 (34s)
+20144.8s 781 [ResNet50 s46] ep 12 train 0.0294 val 0.1826 acc 0.9623 (34s)
+20147.4s 782 -> ResNet50_random5_s46: 1484/1550 = 0.9574, macro F1 0.9525  (6.9 min; 5.59 h since start)
+20147.4s 783 [train] ResNet50_random50_s46
+20181.5s 784 [ResNet50 s46] ep 01 train 1.2885 val 0.6354 acc 0.8056 (34s)
+20215.4s 785 [ResNet50 s46] ep 02 train 0.4570 val 0.3909 acc 0.8936 (34s)
+20249.2s 786 [ResNet50 s46] ep 03 train 0.2626 val 0.2717 acc 0.9255 (34s)
+20283.1s 787 [ResNet50 s46] ep 04 train 0.1540 val 0.2677 acc 0.9342 (34s)
+20317.1s 788 [ResNet50 s46] ep 05 train 0.1183 val 0.2240 acc 0.9458 (34s)
+20351.0s 789 [ResNet50 s46] ep 06 train 0.0899 val 0.2382 acc 0.9468 (34s)
+20384.9s 790 [ResNet50 s46] ep 07 train 0.0609 val 0.1940 acc 0.9487 (34s)
+20418.8s 791 [ResNet50 s46] ep 08 train 0.0474 val 0.1994 acc 0.9555 (34s)
+20452.8s 792 [ResNet50 s46] ep 09 train 0.0363 val 0.1935 acc 0.9565 (34s)
+20486.5s 793 [ResNet50 s46] ep 10 train 0.0349 val 0.1998 acc 0.9584 (34s)
+20520.2s 794 [ResNet50 s46] ep 11 train 0.0294 val 0.1997 acc 0.9574 (34s)
+20554.1s 795 [ResNet50 s46] ep 12 train 0.0238 val 0.2026 acc 0.9584 (34s)
+20556.8s 796 -> ResNet50_random50_s46: 1472/1550 = 0.9497, macro F1 0.9472  (6.8 min; 5.70 h since start)
+20556.8s 797 [train] ResNet50_random100_s46
+20591.0s 798 [ResNet50 s46] ep 01 train 1.2905 val 0.8043 acc 0.7544 (34s)
+20624.8s 799 [ResNet50 s46] ep 02 train 0.4845 val 0.4295 acc 0.8723 (34s)
+20658.5s 800 [ResNet50 s46] ep 03 train 0.2679 val 0.2958 acc 0.9313 (34s)
+20692.2s 801 [ResNet50 s46] ep 04 train 0.1705 val 0.2994 acc 0.9226 (34s)
+20725.8s 802 [ResNet50 s46] ep 05 train 0.1212 val 0.2270 acc 0.9439 (34s)
+20759.4s 803 [ResNet50 s46] ep 06 train 0.0798 val 0.2459 acc 0.9439 (34s)
+20793.0s 804 [ResNet50 s46] ep 07 train 0.0666 val 0.2230 acc 0.9487 (33s)
+20826.6s 805 [ResNet50 s46] ep 08 train 0.0548 val 0.1982 acc 0.9526 (34s)
+20860.2s 806 [ResNet50 s46] ep 09 train 0.0437 val 0.2048 acc 0.9545 (34s)
+20893.7s 807 [ResNet50 s46] ep 10 train 0.0330 val 0.2162 acc 0.9458 (34s)
+20927.4s 808 [ResNet50 s46] ep 11 train 0.0304 val 0.1917 acc 0.9565 (34s)
+20961.1s 809 [ResNet50 s46] ep 12 train 0.0266 val 0.1978 acc 0.9574 (34s)
+20963.7s 810 -> ResNet50_random100_s46: 1479/1550 = 0.9542, macro F1 0.9485  (6.8 min; 5.82 h since start)
+20963.7s 811 [train] ResNet50_random200_s46
+20997.4s 812 [ResNet50 s46] ep 01 train 1.2929 val 0.6423 acc 0.7940 (33s)
+21030.6s 813 [ResNet50 s46] ep 02 train 0.4864 val 0.3781 acc 0.8830 (33s)
+21064.0s 814 [ResNet50 s46] ep 03 train 0.2753 val 0.2638 acc 0.9188 (33s)
+21097.3s 815 [ResNet50 s46] ep 04 train 0.1700 val 0.2433 acc 0.9352 (33s)
+21130.6s 816 [ResNet50 s46] ep 05 train 0.1251 val 0.1932 acc 0.9526 (33s)
+21163.9s 817 [ResNet50 s46] ep 06 train 0.0903 val 0.2137 acc 0.9526 (33s)
+21197.2s 818 [ResNet50 s46] ep 07 train 0.0644 val 0.1849 acc 0.9632 (33s)
+21230.4s 819 [ResNet50 s46] ep 08 train 0.0533 val 0.1833 acc 0.9632 (33s)
+21263.7s 820 [ResNet50 s46] ep 09 train 0.0369 val 0.1772 acc 0.9613 (33s)
+21297.0s 821 [ResNet50 s46] ep 10 train 0.0301 val 0.1709 acc 0.9700 (33s)
+21330.3s 822 [ResNet50 s46] ep 11 train 0.0313 val 0.1682 acc 0.9662 (33s)
+21363.5s 823 [ResNet50 s46] ep 12 train 0.0254 val 0.1629 acc 0.9691 (33s)
+21366.1s 824 -> ResNet50_random200_s46: 1480/1550 = 0.9548, macro F1 0.9501  (6.7 min; 5.93 h since start)
+21366.1s 825 [train] ResNet50_random41_s46
+21400.4s 826 [ResNet50 s46] ep 01 train 1.2922 val 0.6341 acc 0.8056 (34s)
+21434.4s 827 [ResNet50 s46] ep 02 train 0.4584 val 0.3863 acc 0.8839 (34s)
+21468.3s 828 [ResNet50 s46] ep 03 train 0.2688 val 0.2645 acc 0.9178 (34s)
+21502.3s 829 [ResNet50 s46] ep 04 train 0.1676 val 0.2634 acc 0.9323 (34s)
+21536.3s 830 [ResNet50 s46] ep 05 train 0.1142 val 0.2529 acc 0.9391 (34s)
+21570.2s 831 [ResNet50 s46] ep 06 train 0.0849 val 0.2061 acc 0.9449 (34s)
+21604.2s 832 [ResNet50 s46] ep 07 train 0.0683 val 0.2232 acc 0.9526 (34s)
+21638.2s 833 [ResNet50 s46] ep 08 train 0.0490 val 0.2016 acc 0.9555 (34s)
+21672.2s 834 [ResNet50 s46] ep 09 train 0.0400 val 0.1920 acc 0.9623 (34s)
+21706.1s 835 [ResNet50 s46] ep 10 train 0.0329 val 0.1869 acc 0.9584 (34s)
+21739.9s 836 [ResNet50 s46] ep 11 train 0.0302 val 0.1957 acc 0.9584 (34s)
+21773.8s 837 [ResNet50 s46] ep 12 train 0.0253 val 0.1956 acc 0.9584 (34s)
+21776.3s 838 -> ResNet50_random41_s46: 1477/1550 = 0.9529, macro F1 0.9485  (6.8 min; 6.04 h since start)
+21776.3s 839 removal-experiment runs available: 55
+21777.3s 840 Grad-CAM checks on 200 test images (seed-42 baseline, layer4)
+21867.4s 841 saved /kaggle/working/results_r2/gradcam_checks/figGC1_true_vs_other_class.png
+21870.9s 842 saved /kaggle/working/results_r2/gradcam_checks/figGC2_model_randomisation_examples.png
+21871.7s 843 saved /kaggle/working/results_r2/gradcam_checks/figGC3_sanity_check_summary.png
+21873.7s 844 saved /kaggle/working/results_r2/gradcam_checks/figGC4_shifted_crop_example.png
+21873.7s 845 {
+21873.7s 846 "n_images": 200,
+21873.7s 847 "seed": 42,
+21873.7s 848 "layer": "layer4",
+21873.7s 849 "accuracy_on_sample": 0.955,
+21873.7s 850 "r_true_vs_other_median": 0.3724315915578911,
+21873.7s 851 "r_true_vs_other_image_median": 0.8412345965594819,
+21873.7s 852 "r_true_vs_centre_prior_median": 0.7881832603933827,
+21873.7s 853 "randomisation_spearman_median_by_step": {
+21873.7s 854 "fc": 0.33482365620202,
+21873.7s 855 "layer4": 0.12559648804801554,
+21873.7s 856 "layer3": 0.046334966255838377,
+21873.7s 857 "layer2": 0.1168551817120873,
+21873.7s 858 "layer1": 0.21153315993128977,
+21873.7s 859 "conv1": 0.4800250729610098
+21873.7s 860 },
+21873.7s 861 "randomisation_ssim_median_by_step": {
+21873.7s 862 "fc": 0.38572108943827477,
+21873.7s 863 "layer4": 0.2693547494104995,
+21873.7s 864 "layer3": 0.30015680396185906,
+21873.7s 865 "layer2": 0.274974932365732,
+21873.7s 866 "layer1": 0.3217369847687417,
+21873.7s 867 "conv1": 0.3084952291433032
+21873.7s 868 },
+21873.7s 869 "follow_ratio_median_by_shift": {
+21873.7s 870 "32": 0.3647697426093275,
+21873.7s 871 "64": 0.33053996592313317
+21873.7s 872 },
+21873.7s 873 "r_image_aligned_median": 0.852519505497868,
+21873.7s 874 "r_window_aligned_median": 0.8351070660274229,
+21873.7s 875 "same_prediction_after_shift": 0.886875,
+21873.7s 876 "minutes": 1.620311403274536
+21873.7s 877 }
+21873.9s 878 [train] AlexNet_s42
+21874.4s 879 Downloading: "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth
+21874.4s 880 0%|          | 0.00/233M [00:00<?, ?B/s]
+21874.5s 881 0%|          | 0.00/233M [00:00<?, ?B/s]  3%|▎         | 7.25M/233M [00:00<00:03, 75.6MB/s]
+21874.6s 882 3%|▎         | 7.25M/233M [00:00<00:03, 75.6MB/s] 14%|█▎        | 31.9M/233M [00:00<00:01, 182MB/s]
+21874.7s 883 14%|█▎        | 31.9M/233M [00:00<00:01, 182MB/s]  24%|██▍       | 55.4M/233M [00:00<00:00, 211MB/s]
+21874.8s 884 24%|██▍       | 55.4M/233M [00:00<00:00, 211MB/s] 34%|███▍      | 80.2M/233M [00:00<00:00, 230MB/s]
+21874.9s 885 34%|███▍      | 80.2M/233M [00:00<00:00, 230MB/s] 45%|████▍     | 105M/233M [00:00<00:00, 240MB/s]
+21875.0s 886 45%|████▍     | 105M/233M [00:00<00:00, 240MB/s]  56%|█████▌    | 130M/233M [00:00<00:00, 246MB/s]
+21875.1s 887 56%|█████▌    | 130M/233M [00:00<00:00, 246MB/s] 66%|██████▌   | 153M/233M [00:00<00:00, 247MB/s]
+21875.2s 888 66%|██████▌   | 153M/233M [00:00<00:00, 247MB/s] 76%|███████▌  | 177M/233M [00:00<00:00, 248MB/s]
+21875.3s 889 76%|███████▌  | 177M/233M [00:00<00:00, 248MB/s] 86%|████████▋ | 201M/233M [00:00<00:00, 249MB/s]
+21875.4s 890 86%|████████▋ | 201M/233M [00:00<00:00, 249MB/s] 97%|█████████▋| 226M/233M [00:01<00:00, 251MB/s]
+21875.5s 891 97%|█████████▋| 226M/233M [00:01<00:00, 251MB/s]100%|██████████| 233M/233M [00:01<00:00, 236MB/s]
+21875.5s 892 100%|██████████| 233M/233M [00:01<00:00, 236MB/s]
+21875.5s 893 
+21875.5s 894 
+21897.4s 895 [AlexNet s42] ep 01 train 1.3477 val 0.9483 acc 0.6712 (22s)
+21918.7s 896 [AlexNet s42] ep 02 train 0.7310 val 0.5668 acc 0.8201 (21s)
+21939.8s 897 [AlexNet s42] ep 03 train 0.5041 val 0.5928 acc 0.8337 (21s)
+21961.3s 898 [AlexNet s42] ep 04 train 0.3856 val 0.4035 acc 0.8839 (21s)
+21982.9s 899 [AlexNet s42] ep 05 train 0.2781 val 0.3409 acc 0.9062 (21s)
+22004.5s 900 [AlexNet s42] ep 06 train 0.2098 val 0.3309 acc 0.9004 (21s)
+22025.9s 901 [AlexNet s42] ep 07 train 0.1624 val 0.2692 acc 0.9381 (21s)
+22047.0s 902 [AlexNet s42] ep 08 train 0.1289 val 0.2892 acc 0.9468 (21s)
+22068.3s 903 [AlexNet s42] ep 09 train 0.0953 val 0.2620 acc 0.9487 (21s)
+22089.8s 904 [AlexNet s42] ep 10 train 0.0712 val 0.2843 acc 0.9468 (21s)
+22111.1s 905 [AlexNet s42] ep 11 train 0.0643 val 0.2860 acc 0.9449 (21s)
+22132.6s 906 [AlexNet s42] ep 12 train 0.0593 val 0.2800 acc 0.9468 (21s)
+22133.8s 907 -> AlexNet_s42: 1434/1550 = 0.9252, macro F1 0.9206  (4.3 min; 6.14 h since start)
+22133.8s 908 [train] DCNN_s42
+22161.8s 909 [DCNN s42] ep 01 train 1.8879 val 1.7314 acc 0.3820 (28s)
+22185.6s 910 [DCNN s42] ep 02 train 1.6114 val 1.4293 acc 0.5039 (24s)
+22209.5s 911 [DCNN s42] ep 03 train 1.4427 val 1.2764 acc 0.5706 (24s)
+22233.7s 912 [DCNN s42] ep 04 train 1.3171 val 1.3931 acc 0.5193 (24s)
+22257.4s 913 [DCNN s42] ep 05 train 1.2291 val 1.2322 acc 0.5677 (24s)
+22281.4s 914 [DCNN s42] ep 06 train 1.1426 val 1.0711 acc 0.6315 (24s)
+22305.4s 915 [DCNN s42] ep 07 train 1.0746 val 0.9495 acc 0.6973 (24s)
+22329.3s 916 [DCNN s42] ep 08 train 1.0209 val 0.9329 acc 0.6963 (24s)
+22353.2s 917 [DCNN s42] ep 09 train 0.9607 val 0.8875 acc 0.7137 (24s)
+22377.3s 918 [DCNN s42] ep 10 train 0.9277 val 0.8377 acc 0.7418 (24s)
+22401.2s 919 [DCNN s42] ep 11 train 0.8996 val 0.8132 acc 0.7418 (24s)
+22425.3s 920 [DCNN s42] ep 12 train 0.8799 val 0.8067 acc 0.7640 (24s)
+22427.4s 921 -> DCNN_s42: 1161/1550 = 0.7490, macro F1 0.6849  (4.9 min; 6.22 h since start)
+22427.4s 922 [train] MobileNetV2_s42
+22427.4s 923 Downloading: "https://download.pytorch.org/models/mobilenet_v2-b0353104.pth" to /root/.cache/torch/hub/checkpoints/mobilenet_v2-b0353104.pth
+22427.5s 924 0%|          | 0.00/13.6M [00:00<?, ?B/s]
+22427.6s 925 0%|          | 0.00/13.6M [00:00<?, ?B/s] 67%|██████▋   | 9.12M/13.6M [00:00<00:00, 95.6MB/s]
+22427.6s 926 67%|██████▋   | 9.12M/13.6M [00:00<00:00, 95.6MB/s]100%|██████████| 13.6M/13.6M [00:00<00:00, 105MB/s]
+22427.6s 927 100%|██████████| 13.6M/13.6M [00:00<00:00, 105MB/s]
+22427.6s 928 
+22427.6s 929 
+22471.1s 930 [MobileNetV2 s42] ep 01 train 1.1266 val 0.6390 acc 0.7979 (43s)
+22495.4s 931 [MobileNetV2 s42] ep 02 train 0.5152 val 0.4211 acc 0.8743 (24s)
+22519.8s 932 [MobileNetV2 s42] ep 03 train 0.3265 val 0.3397 acc 0.8994 (24s)
+22544.1s 933 [MobileNetV2 s42] ep 04 train 0.2194 val 0.2828 acc 0.9284 (24s)
+22568.3s 934 [MobileNetV2 s42] ep 05 train 0.1712 val 0.2496 acc 0.9333 (24s)
+22592.8s 935 [MobileNetV2 s42] ep 06 train 0.1198 val 0.2469 acc 0.9313 (24s)
+22617.0s 936 [MobileNetV2 s42] ep 07 train 0.1013 val 0.2334 acc 0.9478 (24s)
+22641.3s 937 [MobileNetV2 s42] ep 08 train 0.0845 val 0.2128 acc 0.9487 (24s)
+22665.7s 938 [MobileNetV2 s42] ep 09 train 0.0634 val 0.1968 acc 0.9555 (24s)
+22690.1s 939 [MobileNetV2 s42] ep 10 train 0.0626 val 0.1940 acc 0.9565 (24s)
+22714.6s 940 [MobileNetV2 s42] ep 11 train 0.0488 val 0.1830 acc 0.9613 (24s)
+22738.9s 941 [MobileNetV2 s42] ep 12 train 0.0503 val 0.1809 acc 0.9584 (24s)
+22741.0s 942 -> MobileNetV2_s42: 1472/1550 = 0.9497, macro F1 0.9456  (5.2 min; 6.31 h since start)
+22741.0s 943 [train] GoogLeNet_s42
+22741.0s 944 Downloading: "https://download.pytorch.org/models/googlenet-1378be20.pth" to /root/.cache/torch/hub/checkpoints/googlenet-1378be20.pth
+22741.1s 945 0%|          | 0.00/49.7M [00:00<?, ?B/s]
+22741.2s 946 0%|          | 0.00/49.7M [00:00<?, ?B/s] 17%|█▋        | 8.38M/49.7M [00:00<00:00, 85.0MB/s]
+22741.3s 947 17%|█▋        | 8.38M/49.7M [00:00<00:00, 85.0MB/s] 49%|████▊     | 24.1M/49.7M [00:00<00:00, 129MB/s]
+22741.4s 948 49%|████▊     | 24.1M/49.7M [00:00<00:00, 129MB/s]  84%|████████▎ | 41.6M/49.7M [00:00<00:00, 153MB/s]
+22741.4s 949 84%|████████▎ | 41.6M/49.7M [00:00<00:00, 153MB/s]100%|██████████| 49.7M/49.7M [00:00<00:00, 151MB/s]
+22741.5s 950 100%|██████████| 49.7M/49.7M [00:00<00:00, 151MB/s]
+22741.5s 951 
+22741.5s 952 
+22769.6s 953 [GoogLeNet s42] ep 01 train 1.4177 val 0.7978 acc 0.7398 (28s)
+22794.6s 954 [GoogLeNet s42] ep 02 train 0.6706 val 0.4881 acc 0.8617 (25s)
+22819.9s 955 [GoogLeNet s42] ep 03 train 0.4256 val 0.3735 acc 0.8791 (25s)
+22845.1s 956 [GoogLeNet s42] ep 04 train 0.2779 val 0.2968 acc 0.9168 (25s)
+22870.5s 957 [GoogLeNet s42] ep 05 train 0.2038 val 0.2262 acc 0.9313 (25s)
+22895.7s 958 [GoogLeNet s42] ep 06 train 0.1493 val 0.2423 acc 0.9284 (25s)
+22921.1s 959 [GoogLeNet s42] ep 07 train 0.1285 val 0.2365 acc 0.9391 (25s)
+22946.5s 960 [GoogLeNet s42] ep 08 train 0.1098 val 0.2138 acc 0.9429 (25s)
+22972.2s 961 [GoogLeNet s42] ep 09 train 0.0819 val 0.2074 acc 0.9458 (26s)
+22997.6s 962 [GoogLeNet s42] ep 10 train 0.0762 val 0.2027 acc 0.9458 (25s)
+23023.1s 963 [GoogLeNet s42] ep 11 train 0.0684 val 0.2007 acc 0.9458 (25s)
+23048.4s 964 [GoogLeNet s42] ep 12 train 0.0683 val 0.1986 acc 0.9478 (25s)
+23050.6s 965 -> GoogLeNet_s42: 1458/1550 = 0.9406, macro F1 0.9371  (5.2 min; 6.40 h since start)
+23050.6s 966 [train] VGG16_s42
+23051.6s 967 Downloading: "https://download.pytorch.org/models/vgg16-397923af.pth" to /root/.cache/torch/hub/checkpoints/vgg16-397923af.pth
+23051.6s 968 0%|          | 0.00/528M [00:00<?, ?B/s]
+23051.7s 969 0%|          | 0.00/528M [00:00<?, ?B/s]  2%|▏         | 9.00M/528M [00:00<00:05, 94.3MB/s]
+23051.8s 970 2%|▏         | 9.00M/528M [00:00<00:05, 94.3MB/s]  5%|▌         | 27.8M/528M [00:00<00:03, 154MB/s]
+23051.9s 971 5%|▌         | 27.8M/528M [00:00<00:03, 154MB/s]   9%|▉         | 47.6M/528M [00:00<00:02, 179MB/s]
+23052.0s 972 9%|▉         | 47.6M/528M [00:00<00:02, 179MB/s] 12%|█▏        | 65.4M/528M [00:00<00:02, 181MB/s]
+23052.1s 973 12%|█▏        | 65.4M/528M [00:00<00:02, 181MB/s] 16%|█▌        | 83.2M/528M [00:00<00:02, 183MB/s]
+23052.2s 974 16%|█▌        | 83.2M/528M [00:00<00:02, 183MB/s] 19%|█▉        | 102M/528M [00:00<00:02, 186MB/s]
+23052.3s 975 19%|█▉        | 102M/528M [00:00<00:02, 186MB/s]  23%|██▎       | 120M/528M [00:00<00:02, 188MB/s]
+23052.4s 976 23%|██▎       | 120M/528M [00:00<00:02, 188MB/s] 26%|██▌       | 138M/528M [00:00<00:02, 188MB/s]
+23052.5s 977 26%|██▌       | 138M/528M [00:00<00:02, 188MB/s] 30%|██▉       | 156M/528M [00:00<00:02, 189MB/s]
+23052.6s 978 30%|██▉       | 156M/528M [00:00<00:02, 189MB/s] 33%|███▎      | 175M/528M [00:01<00:01, 190MB/s]
+23052.7s 979 33%|███▎      | 175M/528M [00:01<00:01, 190MB/s] 37%|███▋      | 193M/528M [00:01<00:01, 188MB/s]
+23052.8s 980 37%|███▋      | 193M/528M [00:01<00:01, 188MB/s] 40%|████      | 211M/528M [00:01<00:01, 190MB/s]
+23052.9s 981 40%|████      | 211M/528M [00:01<00:01, 190MB/s] 44%|████▎     | 230M/528M [00:01<00:01, 192MB/s]
+23053.0s 982 44%|████▎     | 230M/528M [00:01<00:01, 192MB/s] 47%|████▋     | 249M/528M [00:01<00:01, 193MB/s]
+23053.2s 983 47%|████▋     | 249M/528M [00:01<00:01, 193MB/s] 51%|█████     | 267M/528M [00:01<00:01, 182MB/s]
+23053.2s 984 51%|█████     | 267M/528M [00:01<00:01, 182MB/s] 55%|█████▌    | 290M/528M [00:01<00:01, 199MB/s]
+23053.3s 985 55%|█████▌    | 290M/528M [00:01<00:01, 199MB/s] 60%|█████▉    | 315M/528M [00:01<00:01, 215MB/s]
+23053.4s 986 60%|█████▉    | 315M/528M [00:01<00:01, 215MB/s] 64%|██████▍   | 339M/528M [00:01<00:00, 226MB/s]
+23053.5s 987 64%|██████▍   | 339M/528M [00:01<00:00, 226MB/s] 69%|██████▉   | 363M/528M [00:01<00:00, 234MB/s]
+23053.6s 988 69%|██████▉   | 363M/528M [00:01<00:00, 234MB/s] 73%|███████▎  | 387M/528M [00:02<00:00, 240MB/s]
+23053.7s 989 73%|███████▎  | 387M/528M [00:02<00:00, 240MB/s] 78%|███████▊  | 411M/528M [00:02<00:00, 244MB/s]
+23053.8s 990 78%|███████▊  | 411M/528M [00:02<00:00, 244MB/s] 83%|████████▎ | 436M/528M [00:02<00:00, 248MB/s]
+23053.9s 991 83%|████████▎ | 436M/528M [00:02<00:00, 248MB/s] 87%|████████▋ | 460M/528M [00:02<00:00, 249MB/s]
+23054.0s 992 87%|████████▋ | 460M/528M [00:02<00:00, 249MB/s] 92%|█████████▏| 484M/528M [00:02<00:00, 250MB/s]
+23054.1s 993 92%|█████████▏| 484M/528M [00:02<00:00, 250MB/s] 96%|█████████▋| 508M/528M [00:02<00:00, 250MB/s]
+23054.2s 994 96%|█████████▋| 508M/528M [00:02<00:00, 250MB/s]100%|██████████| 528M/528M [00:02<00:00, 212MB/s]
+23054.3s 995 100%|██████████| 528M/528M [00:02<00:00, 212MB/s]
+23054.3s 996 
+23054.3s 997 
+23128.9s 998 [VGG16 s42] ep 01 train 1.7944 val 1.1314 acc 0.5745 (74s)
+23198.0s 999 [VGG16 s42] ep 02 train 0.9844 val 0.7507 acc 0.7544 (68s)
+23266.8s 1000 [VGG16 s42] ep 03 train 0.6546 val 0.6451 acc 0.7911 (68s)
+23335.9s 1001 [VGG16 s42] ep 04 train 0.4324 val 0.5195 acc 0.8366 (68s)
+23404.8s 1002 [VGG16 s42] ep 05 train 0.3149 val 0.3963 acc 0.8849 (68s)
+23473.5s 1003 [VGG16 s42] ep 06 train 0.2070 val 0.3995 acc 0.9062 (68s)
+23541.8s 1004 [VGG16 s42] ep 07 train 0.1404 val 0.3153 acc 0.9333 (68s)
+23610.5s 1005 [VGG16 s42] ep 08 train 0.0928 val 0.2996 acc 0.9497 (68s)
+23678.9s 1006 [VGG16 s42] ep 09 train 0.0647 val 0.3359 acc 0.9410 (68s)
+23746.8s 1007 [VGG16 s42] ep 10 train 0.0495 val 0.3261 acc 0.9565 (68s)
+23814.7s 1008 [VGG16 s42] ep 11 train 0.0284 val 0.3327 acc 0.9545 (68s)
+23882.8s 1009 [VGG16 s42] ep 12 train 0.0280 val 0.3403 acc 0.9555 (68s)
+23882.8s 1010 early stop at epoch 12
+23888.0s 1011 -> VGG16_s42: 1444/1550 = 0.9316, macro F1 0.9239  (14.0 min; 6.63 h since start)
+23888.0s 1012 [train] Xception_s42
+23888.3s 1013 Downloading: "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-cadene/xception-43020ad28.pth" to /root/.cache/torch/hub/checkpoints/xception-43020ad28.pth
+23968.1s 1014 [Xception s42] ep 01 train 1.2280 val 0.5811 acc 0.8317 (79s)
+24020.4s 1015 [Xception s42] ep 02 train 0.4038 val 0.3137 acc 0.9139 (52s)
+24071.8s 1016 [Xception s42] ep 03 train 0.2177 val 0.2353 acc 0.9429 (51s)
+24123.8s 1017 [Xception s42] ep 04 train 0.1186 val 0.2132 acc 0.9429 (52s)
+24175.3s 1018 [Xception s42] ep 05 train 0.0906 val 0.2077 acc 0.9555 (51s)
+24227.2s 1019 [Xception s42] ep 06 train 0.0631 val 0.1979 acc 0.9565 (52s)
+24278.9s 1020 [Xception s42] ep 07 train 0.0517 val 0.2084 acc 0.9555 (52s)
+24330.7s 1021 [Xception s42] ep 08 train 0.0478 val 0.1890 acc 0.9632 (52s)
+24382.6s 1022 [Xception s42] ep 09 train 0.0332 val 0.1915 acc 0.9594 (52s)
+24434.5s 1023 [Xception s42] ep 10 train 0.0310 val 0.1894 acc 0.9623 (52s)
+24486.2s 1024 [Xception s42] ep 11 train 0.0246 val 0.1875 acc 0.9613 (52s)
+24538.0s 1025 [Xception s42] ep 12 train 0.0233 val 0.1913 acc 0.9594 (52s)
+24542.5s 1026 -> Xception_s42: 1476/1550 = 0.9523, macro F1 0.9482  (10.9 min; 6.81 h since start)
+24542.5s 1027 [train] AlexNet_s43
+24564.9s 1028 [AlexNet s43] ep 01 train 1.3212 val 0.9439 acc 0.6654 (22s)
+24586.7s 1029 [AlexNet s43] ep 02 train 0.7275 val 0.6073 acc 0.8085 (22s)
+24608.6s 1030 [AlexNet s43] ep 03 train 0.5003 val 0.5309 acc 0.8462 (22s)
+24630.3s 1031 [AlexNet s43] ep 04 train 0.3561 val 0.4101 acc 0.8849 (21s)
+24652.0s 1032 [AlexNet s43] ep 05 train 0.2599 val 0.3112 acc 0.9159 (21s)
+24673.7s 1033 [AlexNet s43] ep 06 train 0.2024 val 0.3861 acc 0.9178 (22s)
+24695.1s 1034 [AlexNet s43] ep 07 train 0.1480 val 0.3154 acc 0.9333 (21s)
+24716.6s 1035 [AlexNet s43] ep 08 train 0.1168 val 0.3627 acc 0.9352 (21s)
+24738.1s 1036 [AlexNet s43] ep 09 train 0.0864 val 0.3148 acc 0.9458 (21s)
+24738.1s 1037 early stop at epoch 9
+24739.4s 1038 -> AlexNet_s43: 1399/1550 = 0.9026, macro F1 0.8978  (3.3 min; 6.86 h since start)
+24739.4s 1039 [train] DCNN_s43
+24763.5s 1040 [DCNN s43] ep 01 train 1.8547 val 1.7403 acc 0.3723 (24s)
+24787.5s 1041 [DCNN s43] ep 02 train 1.5577 val 1.4342 acc 0.4729 (24s)
+24811.6s 1042 [DCNN s43] ep 03 train 1.4015 val 1.3199 acc 0.5426 (24s)
+24835.5s 1043 [DCNN s43] ep 04 train 1.3010 val 1.2562 acc 0.5735 (24s)
+24859.6s 1044 [DCNN s43] ep 05 train 1.2112 val 1.2587 acc 0.5522 (24s)
+24884.0s 1045 [DCNN s43] ep 06 train 1.1306 val 1.1099 acc 0.6093 (24s)
+24908.2s 1046 [DCNN s43] ep 07 train 1.0714 val 0.9358 acc 0.7195 (24s)
+24932.2s 1047 [DCNN s43] ep 08 train 1.0080 val 0.9166 acc 0.7215 (24s)
+24956.4s 1048 [DCNN s43] ep 09 train 0.9533 val 0.8883 acc 0.7321 (24s)
+24980.5s 1049 [DCNN s43] ep 10 train 0.9188 val 0.8468 acc 0.7321 (24s)
+25004.6s 1050 [DCNN s43] ep 11 train 0.8921 val 0.8146 acc 0.7534 (24s)
+25028.7s 1051 [DCNN s43] ep 12 train 0.8833 val 0.8108 acc 0.7515 (24s)
+25030.5s 1052 -> DCNN_s43: 1144/1550 = 0.7381, macro F1 0.6713  (4.9 min; 6.95 h since start)
+25030.5s 1053 [train] MobileNetV2_s43
+25054.7s 1054 [MobileNetV2 s43] ep 01 train 1.1222 val 0.5849 acc 0.8085 (24s)
+25078.8s 1055 [MobileNetV2 s43] ep 02 train 0.5057 val 0.3887 acc 0.8743 (24s)
+25103.3s 1056 [MobileNetV2 s43] ep 03 train 0.3139 val 0.3171 acc 0.8946 (24s)
+25127.7s 1057 [MobileNetV2 s43] ep 04 train 0.2240 val 0.2614 acc 0.9110 (24s)
+25152.0s 1058 [MobileNetV2 s43] ep 05 train 0.1544 val 0.2118 acc 0.9468 (24s)
+25176.1s 1059 [MobileNetV2 s43] ep 06 train 0.1220 val 0.1878 acc 0.9507 (24s)
+25200.3s 1060 [MobileNetV2 s43] ep 07 train 0.0956 val 0.1910 acc 0.9516 (24s)
+25224.3s 1061 [MobileNetV2 s43] ep 08 train 0.0743 val 0.1741 acc 0.9632 (24s)
+25248.5s 1062 [MobileNetV2 s43] ep 09 train 0.0657 val 0.1856 acc 0.9594 (24s)
+25272.5s 1063 [MobileNetV2 s43] ep 10 train 0.0529 val 0.1779 acc 0.9642 (24s)
+25296.5s 1064 [MobileNetV2 s43] ep 11 train 0.0511 val 0.1691 acc 0.9671 (24s)
+25320.3s 1065 [MobileNetV2 s43] ep 12 train 0.0453 val 0.1692 acc 0.9623 (24s)
+25322.1s 1066 -> MobileNetV2_s43: 1467/1550 = 0.9465, macro F1 0.9405  (4.9 min; 7.03 h since start)
+25322.1s 1067 [train] GoogLeNet_s43
+25346.8s 1068 [GoogLeNet s43] ep 01 train 1.4264 val 0.7902 acc 0.7447 (25s)
+25371.1s 1069 [GoogLeNet s43] ep 02 train 0.6773 val 0.4850 acc 0.8462 (24s)
+25395.8s 1070 [GoogLeNet s43] ep 03 train 0.4088 val 0.3683 acc 0.8868 (25s)
+25420.4s 1071 [GoogLeNet s43] ep 04 train 0.2795 val 0.2962 acc 0.9130 (25s)
+25445.5s 1072 [GoogLeNet s43] ep 05 train 0.2046 val 0.2555 acc 0.9188 (25s)
+25470.5s 1073 [GoogLeNet s43] ep 06 train 0.1499 val 0.2445 acc 0.9265 (25s)
+25495.6s 1074 [GoogLeNet s43] ep 07 train 0.1266 val 0.2125 acc 0.9429 (25s)
+25520.5s 1075 [GoogLeNet s43] ep 08 train 0.0957 val 0.2091 acc 0.9536 (25s)
+25545.4s 1076 [GoogLeNet s43] ep 09 train 0.0784 val 0.2150 acc 0.9507 (25s)
+25570.1s 1077 [GoogLeNet s43] ep 10 train 0.0744 val 0.2103 acc 0.9458 (25s)
+25595.0s 1078 [GoogLeNet s43] ep 11 train 0.0667 val 0.2017 acc 0.9526 (25s)
+25619.6s 1079 [GoogLeNet s43] ep 12 train 0.0687 val 0.2039 acc 0.9497 (25s)
+25621.6s 1080 -> GoogLeNet_s43: 1451/1550 = 0.9361, macro F1 0.9337  (5.0 min; 7.11 h since start)
+25621.6s 1081 [train] VGG16_s43
+25691.7s 1082 [VGG16 s43] ep 01 train 1.4616 val 1.0111 acc 0.6605 (69s)
+25760.7s 1083 [VGG16 s43] ep 02 train 0.8112 val 0.5575 acc 0.8337 (68s)
+25829.7s 1084 [VGG16 s43] ep 03 train 0.4846 val 0.6771 acc 0.8337 (68s)
+25898.4s 1085 [VGG16 s43] ep 04 train 0.3354 val 0.4760 acc 0.8656 (68s)
+25967.4s 1086 [VGG16 s43] ep 05 train 0.2388 val 0.3146 acc 0.9178 (68s)
+26036.0s 1087 [VGG16 s43] ep 06 train 0.1664 val 0.3460 acc 0.9130 (68s)
+26104.2s 1088 [VGG16 s43] ep 07 train 0.1061 val 0.3236 acc 0.9217 (68s)
+26172.4s 1089 [VGG16 s43] ep 08 train 0.0797 val 0.2445 acc 0.9439 (68s)
+26241.0s 1090 [VGG16 s43] ep 09 train 0.0553 val 0.2789 acc 0.9507 (68s)
+26309.1s 1091 [VGG16 s43] ep 10 train 0.0352 val 0.2792 acc 0.9439 (68s)
+26377.1s 1092 [VGG16 s43] ep 11 train 0.0278 val 0.2596 acc 0.9497 (68s)
+26445.2s 1093 [VGG16 s43] ep 12 train 0.0255 val 0.2588 acc 0.9507 (68s)
+26445.2s 1094 early stop at epoch 12
+26449.9s 1095 -> VGG16_s43: 1439/1550 = 0.9284, macro F1 0.9159  (13.8 min; 7.34 h since start)
+26449.9s 1096 [train] Xception_s43
+26502.0s 1097 [Xception s43] ep 01 train 1.2108 val 0.5636 acc 0.8424 (52s)
+26553.9s 1098 [Xception s43] ep 02 train 0.4102 val 0.3222 acc 0.9043 (52s)
+26605.9s 1099 [Xception s43] ep 03 train 0.2104 val 0.2461 acc 0.9391 (52s)
+26657.5s 1100 [Xception s43] ep 04 train 0.1277 val 0.2117 acc 0.9526 (52s)
+26709.0s 1101 [Xception s43] ep 05 train 0.0864 val 0.2037 acc 0.9497 (51s)
+26760.9s 1102 [Xception s43] ep 06 train 0.0599 val 0.1922 acc 0.9555 (52s)
+26813.0s 1103 [Xception s43] ep 07 train 0.0526 val 0.1852 acc 0.9603 (52s)
+26864.8s 1104 [Xception s43] ep 08 train 0.0394 val 0.1823 acc 0.9594 (52s)
+26916.4s 1105 [Xception s43] ep 09 train 0.0302 val 0.1838 acc 0.9594 (52s)
+26968.0s 1106 [Xception s43] ep 10 train 0.0284 val 0.1838 acc 0.9545 (52s)
+27020.0s 1107 [Xception s43] ep 11 train 0.0259 val 0.1721 acc 0.9613 (52s)
+27071.6s 1108 [Xception s43] ep 12 train 0.0240 val 0.1733 acc 0.9642 (52s)
+27075.3s 1109 -> Xception_s43: 1475/1550 = 0.9516, macro F1 0.9456  (10.4 min; 7.51 h since start)
+27075.3s 1110 [train] AlexNet_s44
+27097.4s 1111 [AlexNet s44] ep 01 train 1.4162 val 0.8682 acc 0.7157 (21s)
+27118.9s 1112 [AlexNet s44] ep 02 train 0.7420 val 0.6061 acc 0.8221 (21s)
+27140.7s 1113 [AlexNet s44] ep 03 train 0.5182 val 0.5227 acc 0.8433 (22s)
+27162.2s 1114 [AlexNet s44] ep 04 train 0.3813 val 0.4461 acc 0.8714 (21s)
+27183.9s 1115 [AlexNet s44] ep 05 train 0.2801 val 0.3818 acc 0.9023 (21s)
+27205.6s 1116 [AlexNet s44] ep 06 train 0.2089 val 0.3305 acc 0.9188 (21s)
+27227.0s 1117 [AlexNet s44] ep 07 train 0.1582 val 0.3592 acc 0.9313 (21s)
+27248.4s 1118 [AlexNet s44] ep 08 train 0.1251 val 0.3347 acc 0.9371 (21s)
+27269.7s 1119 [AlexNet s44] ep 09 train 0.0939 val 0.3518 acc 0.9304 (21s)
+27291.4s 1120 [AlexNet s44] ep 10 train 0.0761 val 0.3480 acc 0.9333 (22s)
+27291.4s 1121 early stop at epoch 10
+27292.7s 1122 -> AlexNet_s44: 1373/1550 = 0.8858, macro F1 0.8778  (3.6 min; 7.57 h since start)
+27292.7s 1123 [train] DCNN_s44
+27316.6s 1124 [DCNN s44] ep 01 train 1.9164 val 1.7087 acc 0.3791 (24s)
+27340.7s 1125 [DCNN s44] ep 02 train 1.6230 val 1.4751 acc 0.4778 (24s)
+27365.0s 1126 [DCNN s44] ep 03 train 1.4750 val 1.4210 acc 0.5184 (24s)
+27389.1s 1127 [DCNN s44] ep 04 train 1.3414 val 1.2970 acc 0.5426 (24s)
+27413.4s 1128 [DCNN s44] ep 05 train 1.2448 val 1.2234 acc 0.5764 (24s)
+27437.5s 1129 [DCNN s44] ep 06 train 1.1566 val 1.0535 acc 0.6557 (24s)
+27461.5s 1130 [DCNN s44] ep 07 train 1.0834 val 0.9836 acc 0.6905 (24s)
+27485.7s 1131 [DCNN s44] ep 08 train 1.0196 val 0.9681 acc 0.6847 (24s)
+27509.6s 1132 [DCNN s44] ep 09 train 0.9655 val 0.8889 acc 0.7311 (24s)
+27533.7s 1133 [DCNN s44] ep 10 train 0.9316 val 0.8591 acc 0.7282 (24s)
+27557.8s 1134 [DCNN s44] ep 11 train 0.9009 val 0.8312 acc 0.7427 (24s)
+27581.9s 1135 [DCNN s44] ep 12 train 0.9041 val 0.8351 acc 0.7437 (24s)
+27583.7s 1136 -> DCNN_s44: 1125/1550 = 0.7258, macro F1 0.6477  (4.8 min; 7.65 h since start)
+27583.7s 1137 [train] MobileNetV2_s44
+27607.9s 1138 [MobileNetV2 s44] ep 01 train 1.1405 val 0.6391 acc 0.8046 (24s)
+27632.0s 1139 [MobileNetV2 s44] ep 02 train 0.5227 val 0.3925 acc 0.8859 (24s)
+27656.3s 1140 [MobileNetV2 s44] ep 03 train 0.3264 val 0.3417 acc 0.9033 (24s)
+27680.6s 1141 [MobileNetV2 s44] ep 04 train 0.2161 val 0.2823 acc 0.9352 (24s)
+27704.8s 1142 [MobileNetV2 s44] ep 05 train 0.1723 val 0.2136 acc 0.9507 (24s)
+27729.0s 1143 [MobileNetV2 s44] ep 06 train 0.1209 val 0.1986 acc 0.9497 (24s)
+27753.2s 1144 [MobileNetV2 s44] ep 07 train 0.0949 val 0.1926 acc 0.9555 (24s)
+27777.5s 1145 [MobileNetV2 s44] ep 08 train 0.0844 val 0.2171 acc 0.9574 (24s)
+27801.6s 1146 [MobileNetV2 s44] ep 09 train 0.0657 val 0.1888 acc 0.9613 (24s)
+27825.9s 1147 [MobileNetV2 s44] ep 10 train 0.0602 val 0.1892 acc 0.9603 (24s)
+27850.1s 1148 [MobileNetV2 s44] ep 11 train 0.0515 val 0.1863 acc 0.9594 (24s)
+27874.5s 1149 [MobileNetV2 s44] ep 12 train 0.0507 val 0.1936 acc 0.9555 (24s)
+27876.2s 1150 -> MobileNetV2_s44: 1468/1550 = 0.9471, macro F1 0.9397  (4.9 min; 7.74 h since start)
+27876.2s 1151 [train] GoogLeNet_s44
+27901.2s 1152 [GoogLeNet s44] ep 01 train 1.4100 val 0.7981 acc 0.7427 (25s)
+27926.1s 1153 [GoogLeNet s44] ep 02 train 0.6726 val 0.4863 acc 0.8501 (25s)
+27951.2s 1154 [GoogLeNet s44] ep 03 train 0.4199 val 0.3534 acc 0.8849 (25s)
+27976.6s 1155 [GoogLeNet s44] ep 04 train 0.2737 val 0.3165 acc 0.9062 (25s)
+28001.8s 1156 [GoogLeNet s44] ep 05 train 0.2072 val 0.2314 acc 0.9342 (25s)
+28026.8s 1157 [GoogLeNet s44] ep 06 train 0.1617 val 0.2106 acc 0.9449 (25s)
+28052.0s 1158 [GoogLeNet s44] ep 07 train 0.1226 val 0.1992 acc 0.9478 (25s)
+28077.1s 1159 [GoogLeNet s44] ep 08 train 0.1021 val 0.1938 acc 0.9507 (25s)
+28102.3s 1160 [GoogLeNet s44] ep 09 train 0.0805 val 0.1841 acc 0.9555 (25s)
+28127.5s 1161 [GoogLeNet s44] ep 10 train 0.0730 val 0.1890 acc 0.9545 (25s)
+28152.7s 1162 [GoogLeNet s44] ep 11 train 0.0679 val 0.1749 acc 0.9536 (25s)
+28178.1s 1163 [GoogLeNet s44] ep 12 train 0.0660 val 0.1773 acc 0.9507 (25s)
+28179.9s 1164 -> GoogLeNet_s44: 1471/1550 = 0.9490, macro F1 0.9455  (5.1 min; 7.82 h since start)
+28179.9s 1165 [train] VGG16_s44
+28250.1s 1166 [VGG16 s44] ep 01 train 1.5108 val 1.0356 acc 0.6721 (69s)
+28319.3s 1167 [VGG16 s44] ep 02 train 0.8290 val 0.7189 acc 0.7892 (69s)
+28388.5s 1168 [VGG16 s44] ep 03 train 0.5407 val 0.4509 acc 0.8559 (69s)
+28457.3s 1169 [VGG16 s44] ep 04 train 0.3548 val 0.4627 acc 0.8762 (68s)
+28525.9s 1170 [VGG16 s44] ep 05 train 0.2719 val 0.3701 acc 0.9149 (68s)
+28594.9s 1171 [VGG16 s44] ep 06 train 0.1787 val 0.3022 acc 0.9371 (68s)
+28663.6s 1172 [VGG16 s44] ep 07 train 0.1143 val 0.3294 acc 0.9304 (68s)
+28731.8s 1173 [VGG16 s44] ep 08 train 0.0851 val 0.2632 acc 0.9497 (68s)
+28800.5s 1174 [VGG16 s44] ep 09 train 0.0540 val 0.3287 acc 0.9526 (68s)
+28868.5s 1175 [VGG16 s44] ep 10 train 0.0469 val 0.3378 acc 0.9555 (68s)
+28936.6s 1176 [VGG16 s44] ep 11 train 0.0326 val 0.3319 acc 0.9536 (68s)
+29004.8s 1177 [VGG16 s44] ep 12 train 0.0258 val 0.3355 acc 0.9507 (68s)
+29004.8s 1178 early stop at epoch 12
+29009.5s 1179 -> VGG16_s44: 1450/1550 = 0.9355, macro F1 0.9292  (13.8 min; 8.05 h since start)
+29009.5s 1180 [train] Xception_s44
+29061.5s 1181 [Xception s44] ep 01 train 1.2328 val 0.5566 acc 0.8404 (52s)
+29113.4s 1182 [Xception s44] ep 02 train 0.4037 val 0.3119 acc 0.9159 (52s)
+29165.4s 1183 [Xception s44] ep 03 train 0.2067 val 0.2548 acc 0.9420 (52s)
+29217.2s 1184 [Xception s44] ep 04 train 0.1187 val 0.1918 acc 0.9536 (52s)
+29268.8s 1185 [Xception s44] ep 05 train 0.0856 val 0.1926 acc 0.9574 (52s)
+29320.7s 1186 [Xception s44] ep 06 train 0.0670 val 0.1768 acc 0.9594 (52s)
+29372.8s 1187 [Xception s44] ep 07 train 0.0500 val 0.1869 acc 0.9594 (52s)
+29424.6s 1188 [Xception s44] ep 08 train 0.0382 val 0.1719 acc 0.9632 (52s)
+29476.5s 1189 [Xception s44] ep 09 train 0.0313 val 0.1759 acc 0.9603 (52s)
+29528.5s 1190 [Xception s44] ep 10 train 0.0279 val 0.1725 acc 0.9584 (52s)
+29579.9s 1191 [Xception s44] ep 11 train 0.0260 val 0.1830 acc 0.9565 (51s)
+29631.5s 1192 [Xception s44] ep 12 train 0.0209 val 0.1814 acc 0.9623 (52s)
+29631.5s 1193 early stop at epoch 12
+29635.3s 1194 -> Xception_s44: 1469/1550 = 0.9477, macro F1 0.9430  (10.4 min; 8.22 h since start)
+29635.3s 1195 [train] AlexNet_s45
+29657.5s 1196 [AlexNet s45] ep 01 train 1.4021 val 0.7777 acc 0.7427 (22s)
+29679.5s 1197 [AlexNet s45] ep 02 train 0.7324 val 0.5546 acc 0.8298 (22s)
+29701.7s 1198 [AlexNet s45] ep 03 train 0.4989 val 0.4408 acc 0.8733 (22s)
+29723.4s 1199 [AlexNet s45] ep 04 train 0.3738 val 0.3746 acc 0.8956 (21s)
+29745.1s 1200 [AlexNet s45] ep 05 train 0.2662 val 0.3671 acc 0.8994 (21s)
+29767.0s 1201 [AlexNet s45] ep 06 train 0.2120 val 0.3394 acc 0.9284 (22s)
+29789.0s 1202 [AlexNet s45] ep 07 train 0.1564 val 0.3154 acc 0.9323 (22s)
+29810.7s 1203 [AlexNet s45] ep 08 train 0.1251 val 0.3075 acc 0.9255 (21s)
+29832.8s 1204 [AlexNet s45] ep 09 train 0.0996 val 0.2944 acc 0.9333 (22s)
+29854.8s 1205 [AlexNet s45] ep 10 train 0.0730 val 0.2860 acc 0.9449 (22s)
+29876.6s 1206 [AlexNet s45] ep 11 train 0.0684 val 0.2713 acc 0.9420 (21s)
+29898.2s 1207 [AlexNet s45] ep 12 train 0.0579 val 0.2855 acc 0.9420 (21s)
+29899.5s 1208 -> AlexNet_s45: 1454/1550 = 0.9381, macro F1 0.9326  (4.4 min; 8.30 h since start)
+29899.5s 1209 [train] DCNN_s45
+29923.3s 1210 [DCNN s45] ep 01 train 1.8866 val 1.7519 acc 0.3714 (24s)
+29947.4s 1211 [DCNN s45] ep 02 train 1.6275 val 1.5158 acc 0.4874 (24s)
+29971.4s 1212 [DCNN s45] ep 03 train 1.4649 val 1.3838 acc 0.5271 (24s)
+29995.4s 1213 [DCNN s45] ep 04 train 1.3258 val 1.3329 acc 0.5377 (24s)
+30019.3s 1214 [DCNN s45] ep 05 train 1.2343 val 1.1983 acc 0.5822 (24s)
+30043.6s 1215 [DCNN s45] ep 06 train 1.1435 val 1.2784 acc 0.5464 (24s)
+30067.9s 1216 [DCNN s45] ep 07 train 1.0742 val 1.0209 acc 0.6663 (24s)
+30091.9s 1217 [DCNN s45] ep 08 train 1.0117 val 0.9320 acc 0.6721 (24s)
+30115.9s 1218 [DCNN s45] ep 09 train 0.9667 val 0.8883 acc 0.7234 (24s)
+30140.0s 1219 [DCNN s45] ep 10 train 0.9202 val 0.8780 acc 0.7321 (24s)
+30163.9s 1220 [DCNN s45] ep 11 train 0.8976 val 0.8363 acc 0.7515 (24s)
+30187.6s 1221 [DCNN s45] ep 12 train 0.8796 val 0.8195 acc 0.7563 (24s)
+30189.5s 1222 -> DCNN_s45: 1154/1550 = 0.7445, macro F1 0.6737  (4.8 min; 8.38 h since start)
+30189.5s 1223 [train] MobileNetV2_s45
+30213.6s 1224 [MobileNetV2 s45] ep 01 train 1.1204 val 0.6512 acc 0.7940 (24s)
+30237.5s 1225 [MobileNetV2 s45] ep 02 train 0.5025 val 0.4229 acc 0.8762 (24s)
+30261.7s 1226 [MobileNetV2 s45] ep 03 train 0.3256 val 0.3189 acc 0.8975 (24s)
+30286.0s 1227 [MobileNetV2 s45] ep 04 train 0.2278 val 0.2729 acc 0.9149 (24s)
+30310.4s 1228 [MobileNetV2 s45] ep 05 train 0.1697 val 0.2485 acc 0.9362 (24s)
+30334.7s 1229 [MobileNetV2 s45] ep 06 train 0.1280 val 0.2424 acc 0.9362 (24s)
+30358.6s 1230 [MobileNetV2 s45] ep 07 train 0.1048 val 0.1900 acc 0.9526 (24s)
+30382.6s 1231 [MobileNetV2 s45] ep 08 train 0.0813 val 0.2020 acc 0.9478 (24s)
+30406.5s 1232 [MobileNetV2 s45] ep 09 train 0.0662 val 0.2000 acc 0.9497 (24s)
+30430.6s 1233 [MobileNetV2 s45] ep 10 train 0.0565 val 0.2006 acc 0.9487 (24s)
+30454.8s 1234 [MobileNetV2 s45] ep 11 train 0.0457 val 0.1933 acc 0.9526 (24s)
+30454.8s 1235 early stop at epoch 11
+30456.6s 1236 -> MobileNetV2_s45: 1461/1550 = 0.9426, macro F1 0.9362  (4.5 min; 8.45 h since start)
+30456.6s 1237 [train] GoogLeNet_s45
+30481.8s 1238 [GoogLeNet s45] ep 01 train 1.3869 val 0.7956 acc 0.7389 (25s)
+30506.2s 1239 [GoogLeNet s45] ep 02 train 0.6556 val 0.5055 acc 0.8443 (24s)
+30530.9s 1240 [GoogLeNet s45] ep 03 train 0.4210 val 0.3592 acc 0.8975 (25s)
+30555.7s 1241 [GoogLeNet s45] ep 04 train 0.2954 val 0.2873 acc 0.9149 (25s)
+30580.5s 1242 [GoogLeNet s45] ep 05 train 0.2108 val 0.2873 acc 0.9091 (25s)
+30605.3s 1243 [GoogLeNet s45] ep 06 train 0.1618 val 0.2344 acc 0.9304 (25s)
+30630.1s 1244 [GoogLeNet s45] ep 07 train 0.1297 val 0.2049 acc 0.9429 (25s)
+30654.7s 1245 [GoogLeNet s45] ep 08 train 0.1021 val 0.1935 acc 0.9458 (25s)
+30679.5s 1246 [GoogLeNet s45] ep 09 train 0.0891 val 0.2001 acc 0.9487 (25s)
+30704.1s 1247 [GoogLeNet s45] ep 10 train 0.0782 val 0.1967 acc 0.9478 (25s)
+30728.7s 1248 [GoogLeNet s45] ep 11 train 0.0645 val 0.1943 acc 0.9458 (25s)
+30753.3s 1249 [GoogLeNet s45] ep 12 train 0.0631 val 0.1875 acc 0.9497 (25s)
+30755.2s 1250 -> GoogLeNet_s45: 1464/1550 = 0.9445, macro F1 0.9433  (5.0 min; 8.54 h since start)
+30755.2s 1251 [train] VGG16_s45
+30825.5s 1252 [VGG16 s45] ep 01 train 1.6047 val 1.4035 acc 0.5658 (69s)
+30894.6s 1253 [VGG16 s45] ep 02 train 0.8811 val 0.6811 acc 0.8027 (69s)
+30963.8s 1254 [VGG16 s45] ep 03 train 0.5456 val 0.4812 acc 0.8820 (68s)
+31032.7s 1255 [VGG16 s45] ep 04 train 0.3528 val 0.4224 acc 0.8820 (68s)
+31101.7s 1256 [VGG16 s45] ep 05 train 0.2434 val 0.3612 acc 0.8994 (68s)
+31170.5s 1257 [VGG16 s45] ep 06 train 0.1874 val 0.3943 acc 0.9023 (68s)
+31239.0s 1258 [VGG16 s45] ep 07 train 0.1169 val 0.3129 acc 0.9400 (68s)
+31307.7s 1259 [VGG16 s45] ep 08 train 0.0844 val 0.2608 acc 0.9439 (68s)
+31376.2s 1260 [VGG16 s45] ep 09 train 0.0578 val 0.2844 acc 0.9516 (68s)
+31444.3s 1261 [VGG16 s45] ep 10 train 0.0418 val 0.2934 acc 0.9555 (68s)
+31512.2s 1262 [VGG16 s45] ep 11 train 0.0282 val 0.3014 acc 0.9526 (68s)
+31580.3s 1263 [VGG16 s45] ep 12 train 0.0245 val 0.3045 acc 0.9555 (68s)
+31580.3s 1264 early stop at epoch 12
+31585.0s 1265 -> VGG16_s45: 1435/1550 = 0.9258, macro F1 0.9152  (13.8 min; 8.77 h since start)
+31585.0s 1266 [train] Xception_s45
+31636.7s 1267 [Xception s45] ep 01 train 1.2263 val 0.5779 acc 0.8240 (51s)
+31688.5s 1268 [Xception s45] ep 02 train 0.4064 val 0.3698 acc 0.9014 (52s)
+31740.0s 1269 [Xception s45] ep 03 train 0.2109 val 0.2593 acc 0.9323 (51s)
+31791.5s 1270 [Xception s45] ep 04 train 0.1326 val 0.2280 acc 0.9410 (51s)
+31843.3s 1271 [Xception s45] ep 05 train 0.0984 val 0.2179 acc 0.9439 (52s)
+31895.1s 1272 [Xception s45] ep 06 train 0.0713 val 0.2109 acc 0.9526 (52s)
+31947.2s 1273 [Xception s45] ep 07 train 0.0554 val 0.1977 acc 0.9478 (52s)
+31999.2s 1274 [Xception s45] ep 08 train 0.0412 val 0.1859 acc 0.9574 (52s)
+32051.1s 1275 [Xception s45] ep 09 train 0.0361 val 0.1922 acc 0.9516 (52s)
+32102.7s 1276 [Xception s45] ep 10 train 0.0320 val 0.1909 acc 0.9555 (52s)
+32154.4s 1277 [Xception s45] ep 11 train 0.0243 val 0.1941 acc 0.9526 (52s)
+32205.9s 1278 [Xception s45] ep 12 train 0.0222 val 0.1903 acc 0.9594 (52s)
+32205.9s 1279 early stop at epoch 12
+32209.7s 1280 -> Xception_s45: 1483/1550 = 0.9568, macro F1 0.9508  (10.4 min; 8.94 h since start)
+32209.7s 1281 [train] AlexNet_s46
+32231.3s 1282 [AlexNet s46] ep 01 train 1.3909 val 0.8505 acc 0.7244 (21s)
+32252.7s 1283 [AlexNet s46] ep 02 train 0.7406 val 0.7298 acc 0.7698 (21s)
+32274.0s 1284 [AlexNet s46] ep 03 train 0.5005 val 0.4645 acc 0.8801 (21s)
+32295.4s 1285 [AlexNet s46] ep 04 train 0.3640 val 0.4575 acc 0.8801 (21s)
+32316.8s 1286 [AlexNet s46] ep 05 train 0.2796 val 0.3508 acc 0.9052 (21s)
+32338.0s 1287 [AlexNet s46] ep 06 train 0.2136 val 0.3027 acc 0.9197 (21s)
+32359.5s 1288 [AlexNet s46] ep 07 train 0.1560 val 0.2658 acc 0.9246 (21s)
+32381.3s 1289 [AlexNet s46] ep 08 train 0.1230 val 0.2836 acc 0.9342 (22s)
+32403.2s 1290 [AlexNet s46] ep 09 train 0.0941 val 0.2567 acc 0.9381 (22s)
+32425.0s 1291 [AlexNet s46] ep 10 train 0.0790 val 0.2809 acc 0.9381 (22s)
+32446.5s 1292 [AlexNet s46] ep 11 train 0.0651 val 0.2779 acc 0.9410 (22s)
+32468.4s 1293 [AlexNet s46] ep 12 train 0.0598 val 0.2684 acc 0.9429 (22s)
+32469.7s 1294 -> AlexNet_s46: 1428/1550 = 0.9213, macro F1 0.9137  (4.3 min; 9.01 h since start)
+32469.7s 1295 [train] DCNN_s46
+32493.8s 1296 [DCNN s46] ep 01 train 1.8912 val 1.6916 acc 0.4207 (24s)
+32518.0s 1297 [DCNN s46] ep 02 train 1.5830 val 1.5589 acc 0.4642 (24s)
+32542.1s 1298 [DCNN s46] ep 03 train 1.4186 val 1.5184 acc 0.4458 (24s)
+32566.0s 1299 [DCNN s46] ep 04 train 1.3009 val 1.1390 acc 0.6180 (24s)
+32590.1s 1300 [DCNN s46] ep 05 train 1.2100 val 1.2136 acc 0.5638 (24s)
+32614.1s 1301 [DCNN s46] ep 06 train 1.1358 val 1.1063 acc 0.6315 (24s)
+32638.4s 1302 [DCNN s46] ep 07 train 1.0667 val 1.0590 acc 0.6547 (24s)
+32662.6s 1303 [DCNN s46] ep 08 train 1.0040 val 0.9209 acc 0.7031 (24s)
+32686.8s 1304 [DCNN s46] ep 09 train 0.9559 val 0.8711 acc 0.7118 (24s)
+32710.9s 1305 [DCNN s46] ep 10 train 0.9177 val 0.8548 acc 0.7311 (24s)
+32735.0s 1306 [DCNN s46] ep 11 train 0.8899 val 0.8170 acc 0.7524 (24s)
+32759.2s 1307 [DCNN s46] ep 12 train 0.8768 val 0.8116 acc 0.7515 (24s)
+32761.1s 1308 -> DCNN_s46: 1145/1550 = 0.7387, macro F1 0.6597  (4.9 min; 9.09 h since start)
+32761.1s 1309 [train] MobileNetV2_s46
+32784.9s 1310 [MobileNetV2 s46] ep 01 train 1.1299 val 0.6678 acc 0.7930 (24s)
+32809.1s 1311 [MobileNetV2 s46] ep 02 train 0.5033 val 0.4449 acc 0.8656 (24s)
+32833.1s 1312 [MobileNetV2 s46] ep 03 train 0.3201 val 0.3227 acc 0.9033 (24s)
+32857.4s 1313 [MobileNetV2 s46] ep 04 train 0.2284 val 0.2859 acc 0.9246 (24s)
+32881.3s 1314 [MobileNetV2 s46] ep 05 train 0.1633 val 0.2252 acc 0.9410 (24s)
+32905.5s 1315 [MobileNetV2 s46] ep 06 train 0.1267 val 0.2358 acc 0.9458 (24s)
+32929.7s 1316 [MobileNetV2 s46] ep 07 train 0.1003 val 0.1888 acc 0.9507 (24s)
+32953.8s 1317 [MobileNetV2 s46] ep 08 train 0.0824 val 0.2016 acc 0.9507 (24s)
+32978.0s 1318 [MobileNetV2 s46] ep 09 train 0.0674 val 0.1801 acc 0.9565 (24s)
+33002.4s 1319 [MobileNetV2 s46] ep 10 train 0.0569 val 0.1777 acc 0.9565 (24s)
+33026.8s 1320 [MobileNetV2 s46] ep 11 train 0.0455 val 0.1769 acc 0.9603 (24s)
+33051.1s 1321 [MobileNetV2 s46] ep 12 train 0.0464 val 0.1707 acc 0.9613 (24s)
+33052.9s 1322 -> MobileNetV2_s46: 1473/1550 = 0.9503, macro F1 0.9461  (4.9 min; 9.17 h since start)
+33052.9s 1323 [train] GoogLeNet_s46
+33077.7s 1324 [GoogLeNet s46] ep 01 train 1.4286 val 0.8033 acc 0.7302 (25s)
+33102.6s 1325 [GoogLeNet s46] ep 02 train 0.6722 val 0.4636 acc 0.8646 (25s)
+33127.7s 1326 [GoogLeNet s46] ep 03 train 0.4090 val 0.3669 acc 0.8926 (25s)
+33152.9s 1327 [GoogLeNet s46] ep 04 train 0.2799 val 0.3099 acc 0.9081 (25s)
+33177.8s 1328 [GoogLeNet s46] ep 05 train 0.1955 val 0.2361 acc 0.9294 (25s)
+33202.9s 1329 [GoogLeNet s46] ep 06 train 0.1524 val 0.2312 acc 0.9400 (25s)
+33227.8s 1330 [GoogLeNet s46] ep 07 train 0.1234 val 0.2008 acc 0.9391 (25s)
+33253.1s 1331 [GoogLeNet s46] ep 08 train 0.0976 val 0.2120 acc 0.9439 (25s)
+33278.1s 1332 [GoogLeNet s46] ep 09 train 0.0836 val 0.1905 acc 0.9449 (25s)
+33303.2s 1333 [GoogLeNet s46] ep 10 train 0.0741 val 0.1746 acc 0.9468 (25s)
+33328.0s 1334 [GoogLeNet s46] ep 11 train 0.0677 val 0.1858 acc 0.9468 (25s)
+33352.9s 1335 [GoogLeNet s46] ep 12 train 0.0627 val 0.1749 acc 0.9516 (25s)
+33354.8s 1336 -> GoogLeNet_s46: 1461/1550 = 0.9426, macro F1 0.9389  (5.0 min; 9.26 h since start)
+33354.8s 1337 [train] VGG16_s46
+33425.0s 1338 [VGG16 s46] ep 01 train 1.5895 val 0.9389 acc 0.6867 (69s)
+33494.1s 1339 [VGG16 s46] ep 02 train 0.8547 val 0.6340 acc 0.8143 (68s)
+33563.3s 1340 [VGG16 s46] ep 03 train 0.5346 val 0.4987 acc 0.8636 (69s)
+33632.3s 1341 [VGG16 s46] ep 04 train 0.3755 val 0.5133 acc 0.8665 (69s)
+33700.9s 1342 [VGG16 s46] ep 05 train 0.2791 val 0.3714 acc 0.8936 (68s)
+33770.1s 1343 [VGG16 s46] ep 06 train 0.1956 val 0.2873 acc 0.9275 (68s)
+33838.8s 1344 [VGG16 s46] ep 07 train 0.1209 val 0.2919 acc 0.9265 (68s)
+33907.0s 1345 [VGG16 s46] ep 08 train 0.0820 val 0.3326 acc 0.9410 (68s)
+33975.3s 1346 [VGG16 s46] ep 09 train 0.0561 val 0.2668 acc 0.9507 (68s)
+34043.9s 1347 [VGG16 s46] ep 10 train 0.0404 val 0.3169 acc 0.9497 (68s)
+34111.8s 1348 [VGG16 s46] ep 11 train 0.0331 val 0.2930 acc 0.9594 (68s)
+34180.1s 1349 [VGG16 s46] ep 12 train 0.0237 val 0.2989 acc 0.9565 (68s)
+34184.8s 1350 -> VGG16_s46: 1434/1550 = 0.9252, macro F1 0.9229  (13.8 min; 9.49 h since start)
+34184.8s 1351 [train] Xception_s46
+34236.7s 1352 [Xception s46] ep 01 train 1.1987 val 0.5994 acc 0.8172 (52s)
+34288.6s 1353 [Xception s46] ep 02 train 0.3970 val 0.3183 acc 0.9149 (52s)
+34340.6s 1354 [Xception s46] ep 03 train 0.1967 val 0.2608 acc 0.9323 (52s)
+34392.6s 1355 [Xception s46] ep 04 train 0.1285 val 0.2502 acc 0.9371 (52s)
+34444.6s 1356 [Xception s46] ep 05 train 0.0975 val 0.1882 acc 0.9439 (52s)
+34496.5s 1357 [Xception s46] ep 06 train 0.0592 val 0.1769 acc 0.9555 (52s)
+34548.5s 1358 [Xception s46] ep 07 train 0.0555 val 0.1648 acc 0.9584 (52s)
+34600.3s 1359 [Xception s46] ep 08 train 0.0400 val 0.1670 acc 0.9584 (52s)
+34652.1s 1360 [Xception s46] ep 09 train 0.0312 val 0.1681 acc 0.9584 (52s)
+34703.9s 1361 [Xception s46] ep 10 train 0.0245 val 0.1543 acc 0.9662 (52s)
+34755.6s 1362 [Xception s46] ep 11 train 0.0231 val 0.1643 acc 0.9623 (52s)
+34807.4s 1363 [Xception s46] ep 12 train 0.0217 val 0.1632 acc 0.9584 (52s)
+34811.1s 1364 -> Xception_s46: 1487/1550 = 0.9594, macro F1 0.9558  (10.4 min; 9.66 h since start)
+34811.1s 1365 seven-model runs available: 35 of 35
+34816.8s 1366 model  params_millions  latency_ms_median  latency_ms_mean  \
+34816.8s 1367 0      AlexNet        57.044810           1.973810         1.966934
+34816.8s 1368 1         DCNN         1.175786           3.105465         3.046239
+34816.8s 1369 2  MobileNetV2         2.236682           5.183212         5.271086
+34816.8s 1370 3    GoogLeNet         5.610154           6.893288         6.904876
+34816.8s 1371 4        VGG16       134.301514          15.383008        15.412232
+34816.8s 1372 5     Xception        20.827442           5.528226         5.681028
+34816.8s 1373 6     ResNet50        23.528522           6.424942         6.449580
+34816.8s 1374 
+34816.8s 1375 latency_ms_sd  batch_size precision    input  timed_runs    device
+34816.8s 1376 0       0.027305           1      fp32  224x224          30  Tesla T4
+34816.8s 1377 1       0.138750           1      fp32  224x224          30  Tesla T4
+34816.8s 1378 2       0.317298           1      fp32  224x224          30  Tesla T4
+34816.8s 1379 3       0.137451           1      fp32  224x224          30  Tesla T4
+34816.8s 1380 4       0.083594           1      fp32  224x224          30  Tesla T4
+34816.8s 1381 5       0.325464           1      fp32  224x224          30  Tesla T4
+34816.8s 1382 6       0.204905           1      fp32  224x224          30  Tesla T4
+34817.2s 1383 arm    k  seeds  n_train  correct_mean  correct_sd  accuracy_mean  accuracy_sd  macro_f1_mean  gain_mean  gain_sd  seeds_above_baseline  seeds_below_baseline
+34817.2s 1384 0    baseline    0      5     7749        1477.0      6.9282         0.9529       0.0045         0.9476        0.0   0.0000                     0                     0
+34817.2s 1385 1    conflict   41      5     7708        1469.4      8.5615         0.9480       0.0055         0.9403       -7.6  13.3903                     2                     3
+34817.2s 1386 2      random    5      5     7744        1480.8      6.3797         0.9554       0.0041         0.9497        3.8   5.5408                     3                     2
+34817.2s 1387 3      random   41      5     7708        1475.2      6.5727         0.9517       0.0042         0.9463       -1.8   5.4955                     1                     4
+34817.2s 1388 4      random   50      5     7699        1477.4      7.2664         0.9532       0.0047         0.9483        0.4  12.1573                     2                     3
+34817.2s 1389 5      random  100      5     7649        1473.4      7.0569         0.9506       0.0046         0.9440       -3.6  11.4804                     2                     3
+34817.2s 1390 6      random  200      5     7549        1477.8     10.5688         0.9534       0.0068         0.9487        0.8  16.0219                     3                     2
+34817.2s 1391 7   toplosses    5      5     7744        1484.0      7.7782         0.9574       0.0050         0.9542        7.0  12.9808                     3                     2
+34817.2s 1392 8   toplosses   50      5     7699        1469.4      8.2037         0.9480       0.0053         0.9417       -7.6   7.0922                     0                     5
+34817.2s 1393 9   toplosses  100      5     7649        1469.4     12.8374         0.9480       0.0083         0.9420       -7.6  10.3344                     1                     4
+34817.2s 1394 10  toplosses  200      5     7549        1466.8      3.0332         0.9463       0.0020         0.9403      -10.2   6.1806                     0                     5
+34825.8s 1395 comparison    k  seeds  arm_correct_mean  random_correct_mean  mean_difference_correct  sd_difference  mean_difference_pp  seeds_arm_better  seeds_random_better  seeds_tied  wilcoxon_p  smallest_reachable_p  seeds_mcnemar_significant
+34825.8s 1396 0     Top Losses removal vs random removal    5      5            1484.0               1480.8                      3.2        12.0706              0.2065                 2                    3           0      0.8125                0.0625                          1
+34825.8s 1397 1     Top Losses removal vs random removal   50      5            1469.4               1477.4                     -8.0        11.6833             -0.5161                 1                    4           0      0.3125                0.0625                          2
+34825.8s 1398 2     Top Losses removal vs random removal  100      5            1469.4               1473.4                     -4.0        15.8745             -0.2581                 2                    3           0      0.8125                0.0625                          1
+34825.8s 1399 3     Top Losses removal vs random removal  200      5            1466.8               1477.8                    -11.0        11.1355             -0.7097                 1                    4           0      0.1250                0.0625                          2
+34825.8s 1400 4  Conflict-pair removal vs random removal   41      5            1469.4               1475.2                     -5.8        11.5195             -0.3742                 1                    4           0      0.3125                0.0625                          2
+34825.8s 1401 arm    k  removal_slots  distinct_images  in_conflict_pair  proportion  ci95_low  ci95_high  share_in_training    ratio  ratio_ci_low  ratio_ci_high  binomial_p
+34825.8s 1402 0     random    5             25               25                 0      0.0000    0.0000     0.1372             0.0053   0.0000        0.0000        25.9280      1.0000
+34825.8s 1403 1     random   41            205              203                 1      0.0049    0.0001     0.0271             0.0053   0.9310        0.0236         5.1294      1.0000
+34825.8s 1404 2     random   50            250              246                 1      0.0041    0.0001     0.0224             0.0053   0.7683        0.0195         4.2411      1.0000
+34825.8s 1405 3     random  100            500              487                 2      0.0041    0.0005     0.0148             0.0053   0.7762        0.0941         2.7888      1.0000
+34825.8s 1406 4     random  200           1000              947                 4      0.0042    0.0012     0.0108             0.0053   0.7983        0.2177         2.0373      0.8241
+34825.8s 1407 5  toplosses    5             25               18                 5      0.2778    0.0969     0.5348             0.0053  52.5000       18.3234       101.0776      0.0000
+34825.8s 1408 6  toplosses   50            250              136                21      0.1544    0.0982     0.2263             0.0053  29.1838       18.5593        42.7705      0.0000
+34825.8s 1409 7  toplosses  100            500              257                29      0.1128    0.0769     0.1580             0.0053  21.3268       14.5316        29.8667      0.0000
+34825.8s 1410 8  toplosses  200           1000              491                36      0.0733    0.0519     0.1001             0.0053  13.8574        9.8049        18.9119      0.0000
+34826.3s 1411 saved /kaggle/working/results_r2/figures/fig_removal_by_budget.png
+34826.3s 1412 seeds  correct_mean  correct_sd  correct_min  correct_max     n  accuracy_mean  accuracy_sd  macro_precision  macro_recall  macro_specificity  macro_f1  params_millions  latency_ms_median
+34826.3s 1413 model
+34826.3s 1414 Xception         5        1478.0      7.0711         1469         1487  1550         0.9535       0.0046           0.9523        0.9456             0.9947    0.9487          20.8274             5.5282
+34826.3s 1415 ResNet50         5        1477.0      6.9282         1471         1487  1550         0.9529       0.0045           0.9511        0.9448             0.9946    0.9476          23.5285             6.4249
+34826.3s 1416 MobileNetV2      5        1468.2      4.7645         1461         1473  1550         0.9472       0.0031           0.9450        0.9391             0.9940    0.9416           2.2367             5.1832
+34826.3s 1417 GoogLeNet        5        1461.0      7.3824         1451         1471  1550         0.9426       0.0048           0.9443        0.9358             0.9934    0.9397           5.6102             6.8933
+34826.3s 1418 VGG16            5        1440.4      6.6558         1434         1450  1550         0.9293       0.0043           0.9237        0.9212             0.9920    0.9214         134.3015            15.3830
+34826.3s 1419 AlexNet          5        1417.6     31.7695         1373         1454  1550         0.9146       0.0205           0.9068        0.9118             0.9903    0.9085          57.0448             1.9738
+34826.3s 1420 DCNN             5        1145.8     13.5536         1125         1161  1550         0.7392       0.0087           0.7446        0.6505             0.9699    0.6674           1.1758             3.1055
+34826.6s 1421 model_a      model_b  seeds  mean_diff_correct_a_minus_b  seeds_a_better  seeds_b_better  seeds_tied                                 mcnemar_p_per_seed  seeds_mcnemar_p_below_0.05  wilcoxon_p             verdict
+34826.6s 1422 0      Xception     ResNet50      5                          1.0               3               2           0                      1;0.1189;0.9099;0.1337;0.4799                           0      0.8750             similar
+34826.6s 1423 1      Xception  MobileNetV2      5                          9.8               5               0           0                      0.694;0.3497;1;0.0263;0.09246                           1      0.0625     Xception better
+34826.6s 1424 2      Xception    GoogLeNet      5                         17.0               4               1           0           0.04437;0.004903;0.8939;0.02257;0.002548                           4      0.1250             similar
+34826.6s 1425 3      Xception        VGG16      5                         37.6               5               0           0        0.001601;7.011e-05;0.053;7.254e-07;2.92e-08                           4      0.0625     Xception better
+34826.6s 1426 4      Xception      AlexNet      5                         60.4               5               0           0  2.148e-05;7.272e-13;1.225e-17;0.0007668;7.252e-10                           5      0.0625     Xception better
+34826.6s 1427 5      Xception         DCNN      5                        332.2               5               0           0   3.46e-71;1.659e-75;6.637e-81;1.927e-79;6.975e-87                           5      0.0625     Xception better
+34826.6s 1428 6      ResNet50  MobileNetV2      5                          8.8               5               0           0                0.7982;0.01513;0.8243;0.3481;0.3409                           1      0.0625     ResNet50 better
+34826.6s 1429 7      ResNet50    GoogLeNet      5                         16.0               4               0           1                   0.05329;1.407e-05;1;0.45;0.01349                           2      0.1250             similar
+34826.6s 1430 8      ResNet50        VGG16      5                         36.6               5               0           0     0.002395;1.941e-07;0.03545;0.0003056;1.919e-06                           5      0.0625     ResNet50 better
+34826.6s 1431 9      ResNet50      AlexNet      5                         59.4               5               0           0    5.533e-05;1.147e-16;2.843e-16;0.06037;1.297e-08                           4      0.0625     ResNet50 better
+34826.6s 1432 10     ResNet50         DCNN      5                        331.2               5               0           0  6.432e-71;9.051e-90;5.627e-79;8.384e-77;5.234e-86                           5      0.0625     ResNet50 better
+34826.6s 1433 11  MobileNetV2    GoogLeNet      5                          7.2               3               2           0               0.09795;0.05994;0.8072;0.8341;0.2007                           0      0.3125             similar
+34826.6s 1434 12  MobileNetV2        VGG16      5                         27.8               5               0           0        0.002325;0.008417;0.06615;0.01575;5.312e-05                           4      0.0625  MobileNetV2 better
+34826.6s 1435 13  MobileNetV2      AlexNet      5                         50.6               5               0           0      0.0001111;2.127e-10;4.37e-16;0.5546;2.522e-06                           4      0.0625  MobileNetV2 better
+34826.6s 1436 14  MobileNetV2         DCNN      5                        322.4               5               0           0  1.097e-70;9.066e-73;3.651e-78;2.303e-66;8.307e-78                           5      0.0625  MobileNetV2 better
+34826.6s 1437 15    GoogLeNet        VGG16      5                         20.6               5               0           0               0.175;0.2807;0.03545;0.003462;0.0124                           3      0.0625    GoogLeNet better
+34826.6s 1438 16    GoogLeNet      AlexNet      5                         43.4               5               0           0         0.01969;1.18e-06;9.936e-19;0.2678;0.001659                           4      0.0625    GoogLeNet better
+34826.6s 1439 17    GoogLeNet         DCNN      5                        315.2               5               0           0  9.723e-64;6.871e-65;1.802e-83;2.043e-70;7.291e-74                           5      0.0625    GoogLeNet better
+34826.6s 1440 18        VGG16      AlexNet      5                         22.8               4               1           0           0.4075;0.000836;4.509e-10;0.07562;0.6101                           2      0.3125             similar
+34826.6s 1441 19        VGG16         DCNN      5                        294.6               5               0           0  6.011e-57;3.248e-63;4.363e-70;1.869e-54;1.241e-57                           5      0.0625        VGG16 better
+34826.6s 1442 20      AlexNet         DCNN      5                        271.8               5               0           0  7.717e-55;1.417e-41;2.065e-38;1.521e-65;1.431e-54                           5      0.0625      AlexNet better
+34827.0s 1443 saved /kaggle/working/results_r2/figures/fig_models_accuracy_seeds.png
+34829.5s 1444 saved /kaggle/working/results_r2/figures/fig_models_confusion_summed.png
+34844.5s 1445 saved /kaggle/working/results_r2/manual_audit/audit1_near_duplicate_sample.pdf
+34860.0s 1446 saved /kaggle/working/results_r2/manual_audit/audit2_conflicting_label_pairs.pdf
+34860.0s 1447 labels  pairs  distinct_images  groups  train  val  test                               hamming_counts
+34860.0s 1448 3                  blast/downy_mildew     57               29       5      6    0    23  {"0": 1, "1": 3, "2": 11, "3": 11, "4": 31}
+34860.0s 1449 8                        hispa/normal     19               14       1      0   14     0     {"0": 5, "1": 6, "2": 2, "3": 1, "4": 5}
+34860.0s 1450 0    bacterial_leaf_streak/brown_spot     14               16       2     16    0     0                            {"1": 4, "3": 10}
+34860.0s 1451 1  bacterial_leaf_streak/downy_mildew      4                5       1      5    0     0                             {"3": 1, "4": 3}
+34860.0s 1452 9                        hispa/tungro      4                6       2      6    0     0                     {"1": 1, "2": 1, "4": 2}
+34860.0s 1453 7                 downy_mildew/tungro      3                5       2      2    0     3                             {"1": 1, "2": 2}
+34860.0s 1454 4                         blast/hispa      2                4       2      4    0     0                                     {"4": 2}
+34860.0s 1455 5                        blast/tungro      2                3       1      0    0     3                                     {"4": 2}
+34860.0s 1456 2     bacterial_panicle_blight/normal      1                2       1      2    0     0                                     {"1": 1}
+34860.0s 1457 6             brown_spot/downy_mildew      1                2       1      0    0     2                                     {"4": 1}
+34875.7s 1458 {
+34875.7s 1459 "part": "all",
+34875.7s 1460 "quick_test": false,
+34875.7s 1461 "N_SRC": 10407,
+34875.7s 1462 "N_DUP": 74,
+34875.7s 1463 "N_UNIQUE": 10333,
+34875.7s 1464 "N_TRAIN": 7749,
+34875.7s 1465 "N_VAL": 1034,
+34875.7s 1466 "N_TEST": 1550,
+34875.7s 1467 "N_NEAR_PAIRS": 2451,
+34875.7s 1468 "N_GROUPS_MULTI": 887,
+34875.7s 1469 "N_IMG_IN_GROUPS": 2599,
+34875.7s 1470 "N_NEAR_CROSS_CLASS": 107,
+34875.7s 1471 "N_CONFLICT_TRAIN": 41,
+34875.7s 1472 "seeds": [
+34875.7s 1473 42,
+34875.7s 1474 43,
+34875.7s 1475 44,
+34875.7s 1476 45,
+34875.7s 1477 46
+34875.7s 1478 ],
+34875.7s 1479 "tl_budgets": [
+34875.7s 1480 5,
+34875.7s 1481 50,
+34875.7s 1482 100,
+34875.7s 1483 200
+34875.7s 1484 ],
+34875.7s 1485 "runs_available": {
+34875.7s 1486 "removal": 55,
+34875.7s 1487 "models": 35
+34875.7s 1488 },
+34875.7s 1489 "runs_missing": [],
+34875.7s 1490 "removal_vs_random": [
+34875.7s 1491 {
+34875.7s 1492 "comparison": "Top Losses removal vs random removal",
+34875.7s 1493 "k": 5,
+34875.7s 1494 "seeds": 5,
+34875.7s 1495 "arm_correct_mean": 1484.0,
+34875.7s 1496 "random_correct_mean": 1480.8,
+34875.7s 1497 "mean_difference_correct": 3.2,
+34875.7s 1498 "sd_difference": 12.070625501605125,
+34875.7s 1499 "mean_difference_pp": 0.2064516129032258,
+34875.7s 1500 "seeds_arm_better": 2,
+34875.7s 1501 "seeds_random_better": 3,
+34875.7s 1502 "seeds_tied": 0,
+34875.7s 1503 "wilcoxon_p": 0.8125,
+34875.7s 1504 "smallest_reachable_p": 0.0625,
+34875.7s 1505 "seeds_mcnemar_significant": 1
+34875.7s 1506 },
+34875.7s 1507 {
+34875.7s 1508 "comparison": "Top Losses removal vs random removal",
+34875.7s 1509 "k": 50,
+34875.7s 1510 "seeds": 5,
+34875.7s 1511 "arm_correct_mean": 1469.4,
+34875.7s 1512 "random_correct_mean": 1477.4,
+34875.7s 1513 "mean_difference_correct": -8.0,
+34875.7s 1514 "sd_difference": 11.683321445547923,
+34875.7s 1515 "mean_difference_pp": -0.5161290322580645,
+34875.7s 1516 "seeds_arm_better": 1,
+34875.7s 1517 "seeds_random_better": 4,
+34875.7s 1518 "seeds_tied": 0,
+34875.7s 1519 "wilcoxon_p": 0.3125,
+34875.7s 1520 "smallest_reachable_p": 0.0625,
+34875.7s 1521 "seeds_mcnemar_significant": 2
+34875.7s 1522 },
+34875.7s 1523 {
+34875.7s 1524 "comparison": "Top Losses removal vs random removal",
+34875.7s 1525 "k": 100,
+34875.7s 1526 "seeds": 5,
+34875.7s 1527 "arm_correct_mean": 1469.4,
+34875.7s 1528 "random_correct_mean": 1473.4,
+34875.7s 1529 "mean_difference_correct": -4.0,
+34875.7s 1530 "sd_difference": 15.874507866387544,
+34875.7s 1531 "mean_difference_pp": -0.25806451612903225,
+34875.7s 1532 "seeds_arm_better": 2,
+34875.7s 1533 "seeds_random_better": 3,
+34875.7s 1534 "seeds_tied": 0,
+34875.7s 1535 "wilcoxon_p": 0.8125,
+34875.7s 1536 "smallest_reachable_p": 0.0625,
+34875.7s 1537 "seeds_mcnemar_significant": 1
+34875.7s 1538 },
+34875.7s 1539 {
+34875.7s 1540 "comparison": "Top Losses removal vs random removal",
+34875.7s 1541 "k": 200,
+34875.7s 1542 "seeds": 5,
+34875.7s 1543 "arm_correct_mean": 1466.8,
+34875.7s 1544 "random_correct_mean": 1477.8,
+34875.7s 1545 "mean_difference_correct": -11.0,
+34875.7s 1546 "sd_difference": 11.135528725660043,
+34875.7s 1547 "mean_difference_pp": -0.7096774193548387,
+34875.7s 1548 "seeds_arm_better": 1,
+34875.7s 1549 "seeds_random_better": 4,
+34875.7s 1550 "seeds_tied": 0,
+34875.7s 1551 "wilcoxon_p": 0.125,
+34875.7s 1552 "smallest_reachable_p": 0.0625,
+34875.7s 1553 "seeds_mcnemar_significant": 2
+34875.7s 1554 },
+34875.7s 1555 {
+34875.7s 1556 "comparison": "Conflict-pair removal vs random removal",
+34875.7s 1557 "k": 41,
+34875.7s 1558 "seeds": 5,
+34875.7s 1559 "arm_correct_mean": 1469.4,
+34875.7s 1560 "random_correct_mean": 1475.2,
+34875.7s 1561 "mean_difference_correct": -5.8,
+34875.7s 1562 "sd_difference": 11.519548602267365,
+34875.7s 1563 "mean_difference_pp": -0.3741935483870968,
+34875.7s 1564 "seeds_arm_better": 1,
+34875.7s 1565 "seeds_random_better": 4,
+34875.7s 1566 "seeds_tied": 0,
+34875.7s 1567 "wilcoxon_p": 0.3125,
+34875.7s 1568 "smallest_reachable_p": 0.0625,
+34875.7s 1569 "seeds_mcnemar_significant": 2
+34875.7s 1570 }
+34875.7s 1571 ],
+34875.7s 1572 "conflict_enrichment": [
+34875.7s 1573 {
+34875.7s 1574 "arm": "random",
+34875.7s 1575 "k": 5,
+34875.7s 1576 "removal_slots": 25,
+34875.7s 1577 "distinct_images": 25,
+34875.7s 1578 "in_conflict_pair": 0,
+34875.7s 1579 "proportion": 0.0,
+34875.7s 1580 "ci95_low": 0.0,
+34875.7s 1581 "ci95_high": 0.13718517153071252,
+34875.7s 1582 "share_in_training": 0.005291005291005291,
+34875.7s 1583 "ratio": 0.0,
+34875.7s 1584 "ratio_ci_low": 0.0,
+34875.7s 1585 "ratio_ci_high": 25.927997419304667,
+34875.7s 1586 "binomial_p": 1.0
+34875.7s 1587 },
+34875.7s 1588 {
+34875.7s 1589 "arm": "random",
+34875.7s 1590 "k": 41,
+34875.7s 1591 "removal_slots": 205,
+34875.7s 1592 "distinct_images": 203,
+34875.7s 1593 "in_conflict_pair": 1,
+34875.7s 1594 "proportion": 0.0049261083743842365,
+34875.7s 1595 "ci95_low": 0.00012471048905607468,
+34875.7s 1596 "ci95_high": 0.027139451260224972,
+34875.7s 1597 "share_in_training": 0.005291005291005291,
+34875.7s 1598 "ratio": 0.9310344827586208,
+34875.7s 1599 "ratio_ci_low": 0.023570282431598116,
+34875.7s 1600 "ratio_ci_high": 5.12935628818252,
+34875.7s 1601 "binomial_p": 1.0
+34875.7s 1602 },
+34875.7s 1603 {
+34875.7s 1604 "arm": "random",
+34875.7s 1605 "k": 50,
+34875.7s 1606 "removal_slots": 250,
+34875.7s 1607 "distinct_images": 246,
+34875.7s 1608 "in_conflict_pair": 1,
+34875.7s 1609 "proportion": 0.0040650406504065045,
+34875.7s 1610 "ci95_low": 0.00010291262276803006,
+34875.7s 1611 "ci95_high": 0.02243962036604356,
+34875.7s 1612 "share_in_training": 0.005291005291005291,
+34875.7s 1613 "ratio": 0.7682926829268294,
+34875.7s 1614 "ratio_ci_low": 0.019450485703157685,
+34875.7s 1615 "ratio_ci_high": 4.2410882491822335,
+34875.7s 1616 "binomial_p": 1.0
+34875.7s 1617 },
+34875.7s 1618 {
+34875.7s 1619 "arm": "random",
+34875.7s 1620 "k": 100,
+34875.7s 1621 "removal_slots": 500,
+34875.7s 1622 "distinct_images": 487,
+34875.7s 1623 "in_conflict_pair": 2,
+34875.7s 1624 "proportion": 0.004106776180698152,
+34875.7s 1625 "ci95_low": 0.000497737170487472,
+34875.7s 1626 "ci95_high": 0.014755722758293005,
+34875.7s 1627 "share_in_training": 0.005291005291005291,
+34875.7s 1628 "ratio": 0.7761806981519508,
+34875.7s 1629 "ratio_ci_low": 0.0940723252221322,
+34875.7s 1630 "ratio_ci_high": 2.788831601317378,
+34875.7s 1631 "binomial_p": 1.0
+34875.7s 1632 },
+34875.7s 1633 {
+34875.7s 1634 "arm": "random",
+34875.7s 1635 "k": 200,
+34875.7s 1636 "removal_slots": 1000,
+34875.7s 1637 "distinct_images": 947,
+34875.7s 1638 "in_conflict_pair": 4,
+34875.7s 1639 "proportion": 0.004223864836325237,
+34875.7s 1640 "ci95_low": 0.0011520236966275684,
+34875.7s 1641 "ci95_high": 0.01077917661668215,
+34875.7s 1642 "share_in_training": 0.005291005291005291,
+34875.7s 1643 "ratio": 0.7983104540654699,
+34875.7s 1644 "ratio_ci_low": 0.21773247866261045,
+34875.7s 1645 "ratio_ci_high": 2.0372643805529265,
+34875.7s 1646 "binomial_p": 0.8240696287185647
+34875.7s 1647 },
+34875.7s 1648 {
+34875.7s 1649 "arm": "toplosses",
+34875.7s 1650 "k": 5,
+34875.7s 1651 "removal_slots": 25,
+34875.7s 1652 "distinct_images": 18,
+34875.7s 1653 "in_conflict_pair": 5,
+34875.7s 1654 "proportion": 0.2777777777777778,
+34875.7s 1655 "ci95_low": 0.09694921252553068,
+34875.7s 1656 "ci95_high": 0.534801965583062,
+34875.7s 1657 "share_in_training": 0.005291005291005291,
+34875.7s 1658 "ratio": 52.50000000000001,
+34875.7s 1659 "ratio_ci_low": 18.3234011673253,
+34875.7s 1660 "ratio_ci_high": 101.07757149519873,
+34875.7s 1661 "binomial_p": 3.354602121573129e-08
+34875.7s 1662 },
+34875.7s 1663 {
+34875.7s 1664 "arm": "toplosses",
+34875.7s 1665 "k": 50,
+34875.7s 1666 "removal_slots": 250,
+34875.7s 1667 "distinct_images": 136,
+34875.7s 1668 "in_conflict_pair": 21,
+34875.7s 1669 "proportion": 0.15441176470588236,
+34875.7s 1670 "ci95_low": 0.09819727609828793,
+34875.7s 1671 "ci95_high": 0.22629899637947007,
+34875.7s 1672 "share_in_training": 0.00529100529100
+34878.4s 1673 wrote /kaggle/working/results_r2_all.zip (81.2 MB). Download it from the Output tab.
+34883.9s 1674 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+34883.9s 1675 cells[i][c] = re.sub('\\\\\|', '|', cell)
+34884.0s 1676 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+34884.0s 1677 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+34885.1s 1678 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+34885.3s 1679 [NbConvertApp] Writing 227442 bytes to __notebook__.ipynb
+34887.9s 1680 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+34888.8s 1681 [NbConvertApp] Writing 835879 bytes to __results__.html
