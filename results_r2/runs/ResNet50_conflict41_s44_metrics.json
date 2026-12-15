@@ -1,0 +1,17 @@
+{
+  "tag": "ResNet50_conflict41_s44",
+  "model": "ResNet50",
+  "seed": 44,
+  "n_train": 7708,
+  "best_epoch": 7,
+  "epochs_run": 11,
+  "train_minutes": 6.267104148864746,
+  "fingerprint": "c94886e29197d5a7d3850353fb265120",
+  "n": 1550,
+  "correct": 1476,
+  "accuracy": 0.952258064516129,
+  "macro_precision": 0.9498451609911956,
+  "macro_recall": 0.9457186374229923,
+  "macro_specificity": 0.9945905370486413,
+  "macro_f1": 0.9475015103129751
+}
