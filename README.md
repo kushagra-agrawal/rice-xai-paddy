@@ -6,7 +6,7 @@ Code, data split and complete results for the manuscript
 
 The study trains seven CNNs on the Paddy Doctor training release under a split that keeps exact and near-duplicate images out of the test set, tests Top Losses cleaning against random removal of the same number of images, measures near-duplicate leakage, and checks Grad-CAM maps with sanity tests.
 
-**Start here:** [`README_R2.md`](README_R2.md) describes the Revision 2 notebook, its results in `results_r2/`, and the scripts that rebuild every table and figure of the manuscript.
+**Start here:** [`REPRODUCE.md`](REPRODUCE.md) checks every reported number in six ordered steps, from a 10-second file check to a full rerun on Kaggle. [`README_R2.md`](README_R2.md) describes the Revision 2 notebook, its results in `results_r2/`, and the scripts that rebuild every table and figure of the manuscript.
 
 ## Versions in this repository
 
