@@ -5,7 +5,7 @@
 Figures are sized for one column of the journal layout (3.4 in wide, 300 dpi).
 Figure 7 needs the images themselves: see make_figure7_removed_images.py.
 """
-import os, sys
+import glob, os, re, sys
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -64,7 +64,22 @@ for ax, tag, title in zip(axes, ['ResNet50_baseline_s42', 'ResNet50_toplosses5_s
 plt.tight_layout(); save(fig, 'figure6_confusion_seed42.png')
 
 # Figures 8 and 9: the notebook's Grad-CAM panel (true vs other class), split into classes 1-5 and 6-10
-im = Image.open(os.path.join(RES, 'gradcam_checks', 'figGC1_true_vs_other_class.png')).convert('RGB')
+def open_png(path):
+    # GitHub copy: large PNGs are stored as lossless horizontal strips in <name>_parts/; stitch them back
+    if os.path.exists(path):
+        return Image.open(path).convert('RGB')
+    base = os.path.splitext(os.path.basename(path))[0]
+    parts = sorted(glob.glob(os.path.join(os.path.dirname(path), base + '_parts', base + '_part*of*.png')),
+                   key=lambda q: int(re.search(r'_part(\d+)of', q).group(1)))
+    if not parts:
+        raise FileNotFoundError(path)
+    tiles = [Image.open(q).convert('RGB') for q in parts]
+    out = Image.new('RGB', (tiles[0].width, sum(t.height for t in tiles))); y = 0
+    for t in tiles:
+        out.paste(t, (0, y)); y += t.height
+    return out
+
+im = open_png(os.path.join(RES, 'gradcam_checks', 'figGC1_true_vs_other_class.png'))
 a = np.asarray(im); ink = (a.min(axis=2) < 240).sum(1)
 blank = np.where(ink == 0)[0]
 mid = blank[np.argmin(np.abs(blank - im.height / 2))]          # blank band nearest the middle
