@@ -1,0 +1,7 @@
+# for scripts/ (tables and figures from results_r2/); the notebook runs on Kaggle's standard image
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+pillow>=10.0
+tabulate>=0.9
