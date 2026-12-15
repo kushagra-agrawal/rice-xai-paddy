@@ -1,0 +1,17 @@
+{
+  "tag": "Xception_s46",
+  "model": "Xception",
+  "seed": 46,
+  "n_train": 7749,
+  "best_epoch": 10,
+  "epochs_run": 12,
+  "train_minutes": 10.43809640010198,
+  "fingerprint": "870ea7c7664bd519c0f9120fe013cd53",
+  "n": 1550,
+  "correct": 1487,
+  "accuracy": 0.9593548387096774,
+  "macro_precision": 0.9590995516953207,
+  "macro_recall": 0.9527291523399848,
+  "macro_specificity": 0.9953720588737889,
+  "macro_f1": 0.9558034077816135
+}

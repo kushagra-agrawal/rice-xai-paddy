@@ -1,0 +1,17 @@
+{
+  "tag": "VGG16_s44",
+  "model": "VGG16",
+  "seed": 44,
+  "n_train": 7749,
+  "best_epoch": 8,
+  "epochs_run": 12,
+  "train_minutes": 13.826073678334554,
+  "fingerprint": "870ea7c7664bd519c0f9120fe013cd53",
+  "n": 1550,
+  "correct": 1450,
+  "accuracy": 0.9354838709677419,
+  "macro_precision": 0.9321787959542039,
+  "macro_recall": 0.9276383277954569,
+  "macro_specificity": 0.992726785024173,
+  "macro_f1": 0.9292373647308617
+}
