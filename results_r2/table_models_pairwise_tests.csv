@@ -1,0 +1,22 @@
+model_a,model_b,seeds,mean_diff_correct_a_minus_b,seeds_a_better,seeds_b_better,seeds_tied,mcnemar_p_per_seed,seeds_mcnemar_p_below_0.05,wilcoxon_p,verdict
+Xception,ResNet50,5,1.0,3,2,0,1;0.1189;0.9099;0.1337;0.4799,0,0.875,similar
+Xception,MobileNetV2,5,9.8,5,0,0,0.694;0.3497;1;0.0263;0.09246,1,0.0625,Xception better
+Xception,GoogLeNet,5,17.0,4,1,0,0.04437;0.004903;0.8939;0.02257;0.002548,4,0.125,similar
+Xception,VGG16,5,37.6,5,0,0,0.001601;7.011e-05;0.053;7.254e-07;2.92e-08,4,0.0625,Xception better
+Xception,AlexNet,5,60.4,5,0,0,2.148e-05;7.272e-13;1.225e-17;0.0007668;7.252e-10,5,0.0625,Xception better
+Xception,DCNN,5,332.2,5,0,0,3.46e-71;1.659e-75;6.637e-81;1.927e-79;6.975e-87,5,0.0625,Xception better
+ResNet50,MobileNetV2,5,8.8,5,0,0,0.7982;0.01513;0.8243;0.3481;0.3409,1,0.0625,ResNet50 better
+ResNet50,GoogLeNet,5,16.0,4,0,1,0.05329;1.407e-05;1;0.45;0.01349,2,0.125,similar
+ResNet50,VGG16,5,36.6,5,0,0,0.002395;1.941e-07;0.03545;0.0003056;1.919e-06,5,0.0625,ResNet50 better
+ResNet50,AlexNet,5,59.4,5,0,0,5.533e-05;1.147e-16;2.843e-16;0.06037;1.297e-08,4,0.0625,ResNet50 better
+ResNet50,DCNN,5,331.2,5,0,0,6.432e-71;9.051e-90;5.627e-79;8.384e-77;5.234e-86,5,0.0625,ResNet50 better
+MobileNetV2,GoogLeNet,5,7.2,3,2,0,0.09795;0.05994;0.8072;0.8341;0.2007,0,0.3125,similar
+MobileNetV2,VGG16,5,27.8,5,0,0,0.002325;0.008417;0.06615;0.01575;5.312e-05,4,0.0625,MobileNetV2 better
+MobileNetV2,AlexNet,5,50.6,5,0,0,0.0001111;2.127e-10;4.37e-16;0.5546;2.522e-06,4,0.0625,MobileNetV2 better
+MobileNetV2,DCNN,5,322.4,5,0,0,1.097e-70;9.066e-73;3.651e-78;2.303e-66;8.307e-78,5,0.0625,MobileNetV2 better
+GoogLeNet,VGG16,5,20.6,5,0,0,0.175;0.2807;0.03545;0.003462;0.0124,3,0.0625,GoogLeNet better
+GoogLeNet,AlexNet,5,43.4,5,0,0,0.01969;1.18e-06;9.936e-19;0.2678;0.001659,4,0.0625,GoogLeNet better
+GoogLeNet,DCNN,5,315.2,5,0,0,9.723e-64;6.871e-65;1.802e-83;2.043e-70;7.291e-74,5,0.0625,GoogLeNet better
+VGG16,AlexNet,5,22.8,4,1,0,0.4075;0.000836;4.509e-10;0.07562;0.6101,2,0.3125,similar
+VGG16,DCNN,5,294.6,5,0,0,6.011e-57;3.248e-63;4.363e-70;1.869e-54;1.241e-57,5,0.0625,VGG16 better
+AlexNet,DCNN,5,271.8,5,0,0,7.717e-55;1.417e-41;2.065e-38;1.521e-65;1.431e-54,5,0.0625,AlexNet better

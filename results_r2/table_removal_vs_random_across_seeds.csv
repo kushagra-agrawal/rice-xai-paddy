@@ -1,0 +1,6 @@
+comparison,k,seeds,arm_correct_mean,random_correct_mean,mean_difference_correct,sd_difference,mean_difference_pp,seeds_arm_better,seeds_random_better,seeds_tied,wilcoxon_p,smallest_reachable_p,seeds_mcnemar_significant
+Top Losses removal vs random removal,5,5,1484.0,1480.8,3.2,12.070625501605125,0.2064516129032258,2,3,0,0.8125,0.0625,1
+Top Losses removal vs random removal,50,5,1469.4,1477.4,-8.0,11.683321445547923,-0.5161290322580645,1,4,0,0.3125,0.0625,2
+Top Losses removal vs random removal,100,5,1469.4,1473.4,-4.0,15.874507866387544,-0.25806451612903225,2,3,0,0.8125,0.0625,1
+Top Losses removal vs random removal,200,5,1466.8,1477.8,-11.0,11.135528725660043,-0.7096774193548387,1,4,0,0.125,0.0625,2
+Conflict-pair removal vs random removal,41,5,1469.4,1475.2,-5.8,11.519548602267365,-0.3741935483870968,1,4,0,0.3125,0.0625,2
